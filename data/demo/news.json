@@ -1,0 +1,146 @@
+{
+ "_notice": "SAMPLE DATA for development and testing (?demo=1). Every story below is fictional.",
+ "generatedAt": {
+  "$minutesAgo": 2
+ },
+ "sources": [
+  {
+   "id": "demo",
+   "name": "6Wire Demo Desk",
+   "ok": true,
+   "count": 9,
+   "fetchedAt": {
+    "$minutesAgo": 2
+   },
+   "error": null
+  }
+ ],
+ "items": [
+  {
+   "id": "demo-1",
+   "title": "Sample: Waterfront trail extension opens ahead of schedule",
+   "summary": "This is placeholder text used to test the layout of a typical story summary. It runs to roughly three lines on a 1080p display so spacing and line length can be checked.",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 8
+   }
+  },
+  {
+   "id": "demo-2",
+   "title": "Sample: Province outlines fictional plan for regional rail upgrades",
+   "summary": "Placeholder summary. No real announcement is described here; the text exists only so the dashboard has something to show in demo mode.",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "ontario",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 21
+   }
+  },
+  {
+   "id": "demo-3",
+   "title": "Sample: National placeholder headline that is deliberately written to be quite long so the smallest headline size and line clamping can be checked on screen",
+   "summary": "Placeholder summary for the long-headline test case.",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "canada",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 34
+   }
+  },
+  {
+   "id": "demo-4",
+   "title": "Sample: Short world headline",
+   "summary": "",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "world",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 47
+   }
+  },
+  {
+   "id": "demo-5",
+   "title": "Sample: Imaginary retailer reports steady quarter",
+   "summary": "Placeholder summary for a business story. Figures are intentionally omitted because none of this is real.",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "business",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 62
+   }
+  },
+  {
+   "id": "demo-6",
+   "title": "Sample: Toronto startup demo day draws fictional crowd",
+   "summary": "Placeholder summary for a technology story, used to test the category chip and the ticker tag.",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "technology",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 85
+   }
+  },
+  {
+   "id": "demo-7",
+   "title": "Sample: Home side wins made-up season opener",
+   "summary": "Placeholder summary for a sports story.",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "sports",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 110
+   }
+  },
+  {
+   "id": "demo-8",
+   "title": "Sample: Community centre adds weekend programming",
+   "summary": "Placeholder summary for a second Toronto story so that category filtering can be exercised.",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 140
+   }
+  },
+  {
+   "id": "demo-9",
+   "title": "Sample: Canadian chip designers publish imaginary roadmap",
+   "summary": "Placeholder summary.",
+   "url": "https://www.6wire.ca/",
+   "image": "",
+   "category": "technology",
+   "source": "6Wire Demo Desk",
+   "sourceId": "demo",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": {
+    "$minutesAgo": 200
+   }
+  }
+ ]
+}

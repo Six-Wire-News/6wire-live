@@ -1,0 +1,247 @@
+/**
+ * 6Wire Live — configuration.
+ *
+ * This single file is shared by the browser dashboard and by the Node data
+ * collector (scripts/collect.mjs). It must only ever contain PUBLIC values.
+ * API keys belong in GitHub Actions Secrets (see README) — never in here.
+ */
+
+export const CONFIG = {
+  site: {
+    name: '6Wire Live',
+    wordmark: '6WIRE',
+    tagline: 'Your city. Connected.',
+    secondaryTagline: 'Stay wired.',
+    url: 'https://live.6wire.ca',
+    home: 'https://www.6wire.ca',
+    locale: 'en-CA',
+    // Sent as the User-Agent by the collector so feed owners can identify us.
+    // Keep it a plain product token: some publishers' CDNs stall requests whose
+    // User-Agent contains a URL.
+    userAgent: '6WireLive/1.0',
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Cities (?city=Toronto). Add an entry to support another city.       */
+  /* ------------------------------------------------------------------ */
+  defaultCity: 'toronto',
+  cities: {
+    toronto: {
+      name: 'Toronto',
+      region: 'Ontario',
+      latitude: 43.6532,
+      longitude: -79.3832,
+      timezone: 'America/Toronto',
+      // Environment and Climate Change Canada public alert feed (Atom).
+      ecccAlertFeed: 'https://weather.gc.ca/rss/battleboard/on61_e.xml',
+      ecccAlertPage: 'https://weather.gc.ca/warnings/report_e.html?on61',
+    },
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Display defaults (each can be changed in Settings or by URL param)   */
+  /* ------------------------------------------------------------------ */
+  display: {
+    theme: 'dark',          // 'dark' | 'light'
+    clock24h: false,
+    kioskReloadHours: 6,    // kiosk screens reload themselves to pick up new builds
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* News                                                                 */
+  /* ------------------------------------------------------------------ */
+  news: {
+    rotateSeconds: 15,
+    refreshMinutes: 5,      // how often the browser re-reads data/news.json
+    staleMinutes: 45,       // older than this => "stale" warning
+    maxAgeHours: 72,        // collector drops stories older than this
+    maxItems: 36,
+    summaryLength: 260,
+    showQr: true,
+    categories: [
+      { id: 'toronto', label: 'Toronto' },
+      { id: 'ontario', label: 'Ontario' },
+      { id: 'canada', label: 'Canada' },
+      { id: 'world', label: 'World' },
+      { id: 'business', label: 'Business' },
+      { id: 'technology', label: 'Technology' },
+      { id: 'sports', label: 'Sports' },
+    ],
+    /**
+     * RSS / Atom feeds read by the collector.
+     *
+     *  images   — true ONLY when you hold the right to display the feed's
+     *             images. When false the story is shown as a typographic card.
+     *  imageExclude — regular expression; matching image URLs are not used.
+     *  max      — cap on stories taken from this feed per run.
+     *  requireSyndicationFlag — keep only items the publisher marks
+     *             <dc:rights>Syndication Allowed</dc:rights>.
+     *  categoryMap — map the feed's own item categories onto dashboard ones.
+     *
+     * Only headline, a short summary, publisher, time and a link back are ever
+     * stored. Review each publisher's terms before enabling or adding a feed.
+     */
+    feeds: [
+      {
+        id: '6wire', name: '6Wire', homepage: 'https://www.6wire.ca',
+        url: 'https://www.6wire.ca/feeds/posts/default?alt=rss',
+        category: 'toronto', images: true, max: 10, priority: true,
+        // Skip auto-generated "headline card" graphics: they repeat the headline as
+        // text inside the picture. Real photos are shown.
+        imageExclude: '/card\.(png|jpe?g|webp)$',
+        categoryMap: { sports: 'sports', business: 'business', technology: 'technology', tech: 'technology', ontario: 'ontario', canada: 'canada', world: 'world' },
+      },
+      {
+        id: 'city-toronto', name: 'City of Toronto', homepage: 'https://www.toronto.ca/news/',
+        url: 'https://www.toronto.ca/news/feed/',
+        category: 'toronto', images: false, max: 4,
+      },
+      {
+        id: 'ontario-newsroom', name: 'Ontario Newsroom', homepage: 'https://news.ontario.ca',
+        url: 'https://news.ontario.ca/newsroom/en/rss/allnews.rss',
+        category: 'ontario', images: false, max: 4,
+      },
+      {
+        id: 'canada-news', name: 'Government of Canada', homepage: 'https://www.canada.ca/en/news.html',
+        url: 'https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&pick=20&format=atom',
+        category: 'canada', images: false, max: 3,
+      },
+      {
+        id: 'cbc-toronto', name: 'CBC Toronto', homepage: 'https://www.cbc.ca/news/canada/toronto',
+        url: 'https://www.cbc.ca/webfeed/rss/rss-canada-toronto',
+        category: 'toronto', images: false, max: 6, requireSyndicationFlag: true,
+      },
+      {
+        id: 'cbc-canada', name: 'CBC News', homepage: 'https://www.cbc.ca/news/canada',
+        url: 'https://www.cbc.ca/webfeed/rss/rss-canada',
+        category: 'canada', images: false, max: 4, requireSyndicationFlag: true,
+      },
+      {
+        id: 'cbc-world', name: 'CBC News', homepage: 'https://www.cbc.ca/news/world',
+        url: 'https://www.cbc.ca/webfeed/rss/rss-world',
+        category: 'world', images: false, max: 4, requireSyndicationFlag: true,
+      },
+      {
+        id: 'cbc-business', name: 'CBC News', homepage: 'https://www.cbc.ca/news/business',
+        url: 'https://www.cbc.ca/webfeed/rss/rss-business',
+        category: 'business', images: false, max: 4, requireSyndicationFlag: true,
+      },
+      {
+        id: 'cbc-technology', name: 'CBC News', homepage: 'https://www.cbc.ca/news/science',
+        url: 'https://www.cbc.ca/webfeed/rss/rss-technology',
+        category: 'technology', images: false, max: 4, requireSyndicationFlag: true,
+      },
+      {
+        id: 'cbc-sports', name: 'CBC Sports', homepage: 'https://www.cbc.ca/sports',
+        url: 'https://www.cbc.ca/webfeed/rss/rss-sports',
+        category: 'sports', images: false, max: 4, requireSyndicationFlag: true,
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Weather — Open-Meteo (CC BY 4.0), fetched directly by the browser.   */
+  /* ------------------------------------------------------------------ */
+  weather: {
+    refreshMinutes: 10,
+    staleMinutes: 45,
+    endpoint: 'https://api.open-meteo.com/v1/forecast',
+    attribution: { name: 'Open-Meteo', url: 'https://open-meteo.com' },
+    alerts: {
+      refreshMinutes: 5,
+      staleMinutes: 60,
+      attribution: { name: 'Environment and Climate Change Canada', url: 'https://weather.gc.ca' },
+    },
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Markets                                                              */
+  /* ------------------------------------------------------------------ */
+  markets: {
+    refreshMinutes: 5,
+    staleMinutes: 90,
+    // The collector re-queries the keyed provider at most this often, so the
+    // free tier's daily quota is respected even though the workflow runs more
+    // frequently.
+    providerMinRefreshMinutes: 30,
+    disclaimer: 'Market data is delayed and provided for information only — not for trading.',
+    /**
+     * provider:
+     *   'boc'        — Bank of Canada Valet API (public, no key). Daily rate.
+     *   'coingecko'  — CoinGecko public API (no key; attribution required).
+     *   'twelvedata' — Twelve Data (needs the TWELVEDATA_API_KEY Actions secret
+     *                  and a plan whose licence allows public display).
+     * Without a working source an instrument shows "Unavailable" — the
+     * dashboard never invents a price.
+     *
+     * session: 'tsx' | 'us' | 'fx-daily' | 'crypto' | 'commodity'
+     */
+    instruments: [
+      { id: 'tsx',    label: 'S&P/TSX',  name: 'S&P/TSX Composite',            provider: 'twelvedata', symbol: 'GSPTSE',  session: 'tsx',       decimals: 2 },
+      { id: 'spx',    label: 'S&P 500',  name: 'S&P 500',                      provider: 'twelvedata', symbol: 'SPX',     session: 'us',        decimals: 2 },
+      { id: 'nasdaq', label: 'NASDAQ',   name: 'NASDAQ Composite',             provider: 'twelvedata', symbol: 'IXIC',    session: 'us',        decimals: 2 },
+      { id: 'dow',    label: 'DOW',      name: 'Dow Jones Industrial Average', provider: 'twelvedata', symbol: 'DJI',     session: 'us',        decimals: 2 },
+      { id: 'cadusd', label: 'CAD/USD',  name: 'Canadian dollar in US dollars', provider: 'boc',       symbol: 'FXCADUSD', session: 'fx-daily', decimals: 4, prefix: 'US$' },
+      { id: 'btc',    label: 'BITCOIN',  name: 'Bitcoin (CAD)',                provider: 'coingecko',  symbol: 'bitcoin', currency: 'cad', session: 'crypto', decimals: 0, prefix: '$' },
+      { id: 'gold',   label: 'GOLD',     name: 'Gold spot (USD/oz)',           provider: 'twelvedata', symbol: 'XAU/USD', session: 'commodity', decimals: 2, prefix: 'US$' },
+      { id: 'wti',    label: 'WTI OIL',  name: 'WTI crude oil (USD/bbl)',      provider: 'twelvedata', symbol: 'WTI/USD', session: 'commodity', decimals: 2, prefix: 'US$' },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Traffic and transit                                                  */
+  /* ------------------------------------------------------------------ */
+  transit: {
+    refreshMinutes: 3,
+    staleMinutes: 40,
+    pageSeconds: 9,
+    ttc: {
+      name: 'TTC',
+      // GTFS-Realtime service alerts published through Toronto Open Data.
+      url: 'https://bustime.ttc.ca/gtfsrt/alerts',
+      homepage: 'https://www.ttc.ca/service-alerts',
+      licence: 'Open Government Licence – Toronto',
+    },
+    go: {
+      name: 'GO Transit',
+      // Metrolinx Open Data API. Needs the METROLINX_API_KEY Actions secret.
+      url: 'https://api.openmetrolinx.com/OpenDataAPI/api/V1/ServiceUpdate/ServiceAlert/All',
+      homepage: 'https://www.gotransit.com/en/service-updates',
+      licence: 'Metrolinx Open Data licence',
+    },
+    roads: {
+      name: 'City of Toronto',
+      url: 'https://secure.toronto.ca/opendata/cart/road_restrictions/v3?format=json',
+      homepage: 'https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/',
+      licence: 'Open Government Licence – Toronto',
+      maxItems: 14,
+      // Roads that always get top billing.
+      highlight: ['gardiner', 'don valley'],
+    },
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Ticker                                                               */
+  /* ------------------------------------------------------------------ */
+  ticker: {
+    enabled: true,
+    pixelsPerSecond: 110,   // scaled with the display, so 4K reads the same
+    maxHeadlines: 18,
+    staticSeconds: 7,       // per item when reduced motion is requested
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Optional modules — see assets/js/modules/registry.js                 */
+  /* ------------------------------------------------------------------ */
+  modules: {
+    airQuality: true,       // Open-Meteo air quality (shown in the weather panel)
+    sportsScores: false,
+    lakeTemperature: false,
+    webcams: false,
+    electricityDemand: false,
+    communityEvents: false,
+    electionResults: false,
+  },
+};
+
+export default CONFIG;

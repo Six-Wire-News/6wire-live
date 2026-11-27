@@ -1,0 +1,79 @@
+{
+ "generatedAt": "2026-11-27T20:50:20.020Z",
+ "disclaimer": "Market data is delayed and provided for information only — not for trading.",
+ "quotes": [
+  {
+   "id": "tsx",
+   "source": "Twelve Data",
+   "sourceUrl": "https://twelvedata.com",
+   "delayed": true,
+   "status": "unavailable",
+   "reason": "No data source configured"
+  },
+  {
+   "id": "spx",
+   "source": "Twelve Data",
+   "sourceUrl": "https://twelvedata.com",
+   "delayed": true,
+   "status": "unavailable",
+   "reason": "No data source configured"
+  },
+  {
+   "id": "nasdaq",
+   "source": "Twelve Data",
+   "sourceUrl": "https://twelvedata.com",
+   "delayed": true,
+   "status": "unavailable",
+   "reason": "No data source configured"
+  },
+  {
+   "id": "dow",
+   "source": "Twelve Data",
+   "sourceUrl": "https://twelvedata.com",
+   "delayed": true,
+   "status": "unavailable",
+   "reason": "No data source configured"
+  },
+  {
+   "id": "cadusd",
+   "source": "Bank of Canada",
+   "sourceUrl": "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/",
+   "delayed": true,
+   "status": "ok",
+   "price": 0.7021,
+   "changePct": -0.17062420019907434,
+   "asOf": "2026-11-26T16:30:00-05:00",
+   "asOfLabel": "2026-11-26",
+   "note": "Daily average rate",
+   "fetchedAt": "2026-11-27T20:50:19.869Z"
+  },
+  {
+   "id": "btc",
+   "source": "CoinGecko",
+   "sourceUrl": "https://www.coingecko.com",
+   "delayed": true,
+   "status": "ok",
+   "price": 85104,
+   "changePct": -1.609874637753056,
+   "asOf": "2026-11-27T20:49:57.000Z",
+   "note": "24-hour change",
+   "fetchedAt": "2026-11-27T20:50:20.020Z"
+  },
+  {
+   "id": "gold",
+   "source": "Twelve Data",
+   "sourceUrl": "https://twelvedata.com",
+   "delayed": true,
+   "status": "unavailable",
+   "reason": "No data source configured"
+  },
+  {
+   "id": "wti",
+   "source": "Twelve Data",
+   "sourceUrl": "https://twelvedata.com",
+   "delayed": true,
+   "status": "unavailable",
+   "reason": "No data source configured"
+  }
+ ]
+}

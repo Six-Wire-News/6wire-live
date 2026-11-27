@@ -1,0 +1,24 @@
+{
+ "_notice": "SAMPLE DATA. This is not a real weather alert.",
+ "generatedAt": {
+  "$minutesAgo": 3
+ },
+ "source": {
+  "name": "Sample data",
+  "url": "https://www.6wire.ca"
+ },
+ "cities": {
+  "toronto": [
+   {
+    "id": "demo-alert",
+    "title": "Sample snowfall warning (demo only)",
+    "severity": "warning",
+    "url": "https://www.6wire.ca/",
+    "updated": {
+     "$minutesAgo": 40
+    },
+    "summary": "This is a fictional alert used to test the layout. It is not an official Environment and Climate Change Canada alert."
+   }
+  ]
+ }
+}

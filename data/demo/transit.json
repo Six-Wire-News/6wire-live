@@ -1,0 +1,185 @@
+{
+ "_notice": "SAMPLE DATA. These service alerts and closures are fictional.",
+ "generatedAt": {
+  "$minutesAgo": 3
+ },
+ "sources": {
+  "ttc": {
+   "name": "TTC",
+   "homepage": "https://www.6wire.ca",
+   "licence": "Sample data",
+   "ok": true,
+   "configured": true,
+   "fetchedAt": {
+    "$minutesAgo": 3
+   },
+   "error": null
+  },
+  "go": {
+   "name": "GO Transit",
+   "homepage": "https://www.6wire.ca",
+   "licence": "Sample data",
+   "ok": true,
+   "configured": true,
+   "fetchedAt": {
+    "$minutesAgo": 3
+   },
+   "error": null
+  },
+  "roads": {
+   "name": "City of Toronto",
+   "homepage": "https://www.6wire.ca",
+   "licence": "Sample data",
+   "ok": true,
+   "configured": true,
+   "fetchedAt": {
+    "$minutesAgo": 3
+   },
+   "error": null
+  }
+ },
+ "ttc": [
+  {
+   "id": "demo-ttc-1",
+   "agency": "ttc",
+   "title": "Sample: Line 1 — no service between two example stations; shuttle buses running",
+   "description": "",
+   "label": "No service",
+   "major": true,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 37
+   },
+   "end": null,
+   "url": "https://www.6wire.ca",
+   "effect": "NO_SERVICE"
+  },
+  {
+   "id": "demo-ttc-2",
+   "agency": "ttc",
+   "title": "Sample: 504 King — detour via example streets due to a fictional event",
+   "description": "",
+   "label": "Detour",
+   "major": false,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 44
+   },
+   "end": null,
+   "url": "https://www.6wire.ca",
+   "effect": "DETOUR"
+  },
+  {
+   "id": "demo-ttc-3",
+   "agency": "ttc",
+   "title": "Sample: 29 Dufferin — delays of up to 10 minutes",
+   "description": "",
+   "label": "Delays",
+   "major": false,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 51
+   },
+   "end": null,
+   "url": "https://www.6wire.ca",
+   "effect": "SIGNIFICANT_DELAYS"
+  },
+  {
+   "id": "demo-ttc-4",
+   "agency": "ttc",
+   "title": "Sample: Example station — elevator out of service",
+   "description": "",
+   "label": "Accessibility",
+   "major": false,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 58
+   },
+   "end": null,
+   "url": "https://www.6wire.ca",
+   "effect": "ACCESSIBILITY_ISSUE"
+  }
+ ],
+ "go": [
+  {
+   "id": "demo-go-1",
+   "agency": "go",
+   "title": "Sample: Lakeshore West — one example train cancelled",
+   "description": "",
+   "label": "Service alert",
+   "major": true,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 37
+   },
+   "end": null,
+   "url": "https://www.6wire.ca"
+  },
+  {
+   "id": "demo-go-2",
+   "agency": "go",
+   "title": "Sample: Kitchener line — 15-minute delay on a fictional trip",
+   "description": "",
+   "label": "Delay",
+   "major": false,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 44
+   },
+   "end": null,
+   "url": "https://www.6wire.ca"
+  }
+ ],
+ "roads": [
+  {
+   "id": "demo-roads-1",
+   "agency": "roads",
+   "title": "Sample: Gardiner Expressway westbound — Example Ave to Sample Rd",
+   "description": "",
+   "label": "Road closed",
+   "major": true,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 37
+   },
+   "end": {
+    "$minutesAgo": -2880
+   },
+   "url": "https://www.6wire.ca",
+   "expressway": true
+  },
+  {
+   "id": "demo-roads-2",
+   "agency": "roads",
+   "title": "Sample: Don Valley Parkway northbound — at Example Rd",
+   "description": "",
+   "label": "Lane restrictions",
+   "major": false,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 44
+   },
+   "end": {
+    "$minutesAgo": -7200
+   },
+   "url": "https://www.6wire.ca",
+   "expressway": true
+  },
+  {
+   "id": "demo-roads-3",
+   "agency": "roads",
+   "title": "Sample: Example St — Sample Ave to Placeholder Blvd",
+   "description": "",
+   "label": "Road closed",
+   "major": false,
+   "routes": [],
+   "start": {
+    "$minutesAgo": 51
+   },
+   "end": {
+    "$minutesAgo": -1440
+   },
+   "url": "https://www.6wire.ca"
+  }
+ ]
+}

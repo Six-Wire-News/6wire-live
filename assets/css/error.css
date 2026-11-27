@@ -1,0 +1,19 @@
+/* 404 page */
+html { font-size: 16px; }
+.error-page {
+  min-height: 100dvh; display: grid; place-items: center; padding: 2rem;
+  background: radial-gradient(60rem 30rem at 50% -10%, rgba(225, 6, 0, 0.18), transparent 70%), var(--black);
+  color: #F2F4F7; text-align: center;
+}
+.error-page main { display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 34rem; }
+.error-page img { height: 3.75rem; width: auto; }
+.error-code {
+  margin-top: 1.5rem; padding: 0.3rem 0.9rem; background: var(--red); color: #fff;
+  font: 800 1rem/1 var(--font-display); letter-spacing: 0.2em; transform: skewX(-10deg);
+}
+.error-page h1 { font: 800 clamp(2.5rem, 9vw, 4.5rem)/1 var(--font-display); letter-spacing: -0.02em; }
+.error-page p { font-size: 1.15rem; color: #C9D1DC; }
+.error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
+.error-actions .btn { text-decoration: none; }
+.error-actions .btn--ghost { color: #F2F4F7; border-color: rgba(242, 244, 247, 0.3); }
+.error-tagline { margin-top: 2rem; font-size: 0.9rem !important; letter-spacing: 0.14em; text-transform: uppercase; color: #94A0B4 !important; }

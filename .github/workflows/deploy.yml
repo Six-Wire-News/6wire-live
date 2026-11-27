@@ -1,0 +1,78 @@
+name: Collect data and deploy
+
+# One workflow does both jobs: it refreshes the public data files and publishes
+# the site to GitHub Pages. Nothing is committed back to the repository, so the
+# history stays clean no matter how often it runs.
+#
+# GitHub does not guarantee that scheduled workflows start on time (they are
+# often delayed, and can be skipped under load). The dashboard therefore shows
+# the real age of every data set rather than assuming this schedule was met.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every 10 minutes, offset from :00 to avoid the busiest start times.
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Start from the data that is live right now, so a source that fails in
+      # this run keeps its last good values (the collector carries them over).
+      - name: Restore last published data
+        continue-on-error: true
+        run: |
+          for f in news alerts transit markets; do
+            curl -fsS --max-time 20 -o "data/$f.json.tmp" "https://live.6wire.ca/data/$f.json" \
+              && node -e "JSON.parse(require('fs').readFileSync('data/$f.json.tmp','utf8'))" \
+              && mv "data/$f.json.tmp" "data/$f.json" || rm -f "data/$f.json.tmp"
+          done
+
+      - name: Collect data
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          METROLINX_API_KEY: ${{ secrets.METROLINX_API_KEY }}
+        # If every source fails the previously published data is deployed again.
+        continue-on-error: true
+        run: node scripts/collect.mjs
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html 404.html CNAME config.js sw.js manifest.webmanifest assets data _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

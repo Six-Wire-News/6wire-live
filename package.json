@@ -1,0 +1,13 @@
+{
+  "name": "6wire-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "6Wire Live — an always-on Toronto news and information dashboard.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

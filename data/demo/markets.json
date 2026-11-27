@@ -1,0 +1,129 @@
+{
+ "_notice": "SAMPLE DATA. These are invented round numbers for layout testing, not market prices.",
+ "generatedAt": {
+  "$minutesAgo": 4
+ },
+ "disclaimer": "SAMPLE DATA — invented values for testing. Not real market prices.",
+ "quotes": [
+  {
+   "id": "tsx",
+   "status": "ok",
+   "price": 25000,
+   "changePct": 0.5,
+   "asOf": {
+    "$minutesAgo": 20
+   },
+   "fetchedAt": {
+    "$minutesAgo": 4
+   },
+   "source": "Sample data",
+   "sourceUrl": "https://www.6wire.ca",
+   "delayed": true,
+   "note": "Sample value — not a real quote"
+  },
+  {
+   "id": "spx",
+   "status": "ok",
+   "price": 6000,
+   "changePct": -0.25,
+   "asOf": {
+    "$minutesAgo": 20
+   },
+   "fetchedAt": {
+    "$minutesAgo": 4
+   },
+   "source": "Sample data",
+   "sourceUrl": "https://www.6wire.ca",
+   "delayed": true,
+   "note": "Sample value — not a real quote"
+  },
+  {
+   "id": "nasdaq",
+   "status": "ok",
+   "price": 20000,
+   "changePct": 1.1,
+   "asOf": {
+    "$minutesAgo": 20
+   },
+   "fetchedAt": {
+    "$minutesAgo": 4
+   },
+   "source": "Sample data",
+   "sourceUrl": "https://www.6wire.ca",
+   "delayed": true,
+   "note": "Sample value — not a real quote"
+  },
+  {
+   "id": "dow",
+   "status": "ok",
+   "price": 45000,
+   "changePct": 0,
+   "asOf": {
+    "$minutesAgo": 20
+   },
+   "fetchedAt": {
+    "$minutesAgo": 4
+   },
+   "source": "Sample data",
+   "sourceUrl": "https://www.6wire.ca",
+   "delayed": true,
+   "note": "Sample value — not a real quote"
+  },
+  {
+   "id": "cadusd",
+   "status": "ok",
+   "price": 0.7,
+   "changePct": -0.1,
+   "asOf": {
+    "$minutesAgo": 20
+   },
+   "fetchedAt": {
+    "$minutesAgo": 4
+   },
+   "source": "Sample data",
+   "sourceUrl": "https://www.6wire.ca",
+   "delayed": true,
+   "note": "Sample value — not a real quote"
+  },
+  {
+   "id": "btc",
+   "status": "ok",
+   "price": 100000,
+   "changePct": 2.5,
+   "asOf": {
+    "$minutesAgo": 20
+   },
+   "fetchedAt": {
+    "$minutesAgo": 4
+   },
+   "source": "Sample data",
+   "sourceUrl": "https://www.6wire.ca",
+   "delayed": true,
+   "note": "Sample value — not a real quote"
+  },
+  {
+   "id": "gold",
+   "status": "ok",
+   "price": 3000,
+   "changePct": 0.3,
+   "asOf": {
+    "$minutesAgo": 20
+   },
+   "fetchedAt": {
+    "$minutesAgo": 4
+   },
+   "source": "Sample data",
+   "sourceUrl": "https://www.6wire.ca",
+   "delayed": true,
+   "note": "Sample value — not a real quote"
+  },
+  {
+   "id": "wti",
+   "status": "unavailable",
+   "reason": "No data source configured",
+   "source": null,
+   "sourceUrl": null,
+   "delayed": true
+  }
+ ]
+}

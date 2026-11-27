@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-CA" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>6Wire Live — Toronto news, weather, markets and transit</title>
+  <meta name="description" content="6Wire Live is an always-on Toronto information channel: top stories, weather, delayed market data, TTC and GO Transit alerts and road closures. Your city. Connected.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Only our own code runs here. connect-src lists every API the browser talks to directly. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+
+  <meta property="og:title" content="6Wire Live">
+  <meta property="og:description" content="Toronto news, weather, markets and transit — live. Your city. Connected.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://live.6wire.ca/">
+  <link rel="canonical" href="https://live.6wire.ca/">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#news">Skip to top stories</a>
+
+  <div class="app" id="app">
+    <!-- ============================== HEADER ============================== -->
+    <header class="masthead">
+      <a class="brand" href="https://www.6wire.ca" aria-label="6Wire — home">
+        <svg class="brand__logo" viewBox="0 0 338 100" role="img" aria-hidden="true" focusable="false">
+          <g transform="translate(18 0) skewX(-10)" fill="none" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="2">
+            <path class="brand__six" d="M52 13C28 19 10 37 10 59a24 24 0 1 0 48 0a24 24 0 1 0-48 0"/>
+            <g class="brand__wire">
+              <path d="M82 10l17 74 17-52 17 52 17-74"/>
+              <path d="M174 10v80"/>
+              <path d="M200 90V17.500h26a20 20 0 0 1 0 40h-26m22 0l22 32.500"/>
+              <path d="M318 17.500h-43v65h43m-43-32.500h35"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+      <div class="live-badge" title="This dashboard updates automatically"><span class="live-badge__dot" aria-hidden="true"></span>Live</div>
+      <p class="masthead__tagline">Your city. Connected.</p>
+      <p class="demo-flag" id="demo-flag" hidden>Demo mode — sample data, not real</p>
+
+      <div class="masthead__right">
+        <div class="dateblock">
+          <span class="dateblock__date" id="date">&nbsp;</span>
+          <span class="dateblock__city"><span id="city-name">Toronto</span> · Eastern Time</span>
+        </div>
+        <div class="clock" aria-label="Current time in Toronto">
+          <time class="clock__time" id="clock">--:--:--</time>
+          <span class="clock__side"><span class="clock__ampm" id="clock-ampm"></span><span class="clock__tz" id="clock-tz">ET</span></span>
+        </div>
+        <div class="controls">
+          <button class="icon-btn" id="btn-fullscreen" type="button" aria-label="Enter full screen" title="Full screen (F)"></button>
+          <button class="icon-btn" id="btn-settings" type="button" aria-label="Settings" title="Settings (S)" aria-haspopup="dialog"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =============================== MAIN =============================== -->
+    <main class="stage">
+      <section class="news" id="news" aria-labelledby="news-title" data-state="loading" tabindex="-1">
+        <h2 class="visually-hidden" id="news-title">Top stories</h2>
+        <div class="news__stage" id="news-stage">
+          <div class="loader loader--hero" role="status"><span class="loader__bars" aria-hidden="true"></span><span>Loading top stories…</span></div>
+        </div>
+        <div class="news__bar">
+          <div class="news__progress" aria-hidden="true"><span id="news-progress"></span></div>
+          <div class="news__next"><span class="news__next-label">Up next</span><span class="news__next-title" id="news-next">&nbsp;</span></div>
+          <p class="status" data-status role="status"></p>
+          <div class="news__controls" role="group" aria-label="Story controls">
+            <button class="icon-btn icon-btn--sm" id="news-prev" type="button" aria-label="Previous story" title="Previous story (←)"></button>
+            <button class="icon-btn icon-btn--sm" id="news-toggle" type="button" aria-label="Pause story rotation" aria-pressed="false" title="Pause or resume (space)"></button>
+            <button class="icon-btn icon-btn--sm" id="news-next-btn" type="button" aria-label="Next story" title="Next story (→)"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel markets" id="markets" aria-labelledby="markets-title" data-state="loading">
+        <header class="panel__head">
+          <h2 id="markets-title">Markets</h2>
+          <span class="tag tag--delayed">Delayed data</span>
+          <p class="status" data-status role="status"></p>
+        </header>
+        <div class="markets__grid" id="markets-grid">
+          <div class="loader" role="status"><span class="loader__bars" aria-hidden="true"></span><span>Loading markets…</span></div>
+        </div>
+        <p class="panel__foot" id="markets-foot"></p>
+      </section>
+
+      <div class="rail">
+        <section class="panel weather" id="weather" aria-labelledby="weather-title" data-state="loading">
+          <header class="panel__head">
+            <h2 id="weather-title">Toronto weather</h2>
+            <p class="status" data-status role="status"></p>
+          </header>
+          <div class="weather__alerts" id="weather-alerts" data-state="loading"></div>
+          <div class="weather__body" id="weather-body">
+            <div class="loader" role="status"><span class="loader__bars" aria-hidden="true"></span><span>Loading weather…</span></div>
+          </div>
+          <p class="panel__foot" id="weather-foot"></p>
+        </section>
+
+        <section class="panel transit" id="transit" aria-labelledby="transit-title" data-state="loading">
+          <header class="panel__head">
+            <h2 id="transit-title">Traffic &amp; transit</h2>
+            <div class="transit__sources" id="transit-sources"></div>
+          </header>
+          <div class="transit__list" id="transit-list">
+            <div class="loader" role="status"><span class="loader__bars" aria-hidden="true"></span><span>Loading service alerts…</span></div>
+          </div>
+          <p class="panel__foot"><span class="status" data-status role="status"></span><span id="transit-pager" aria-hidden="true"></span></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============================== TICKER ============================== -->
+    <footer class="ticker" id="ticker" aria-label="Headline ticker">
+      <div class="ticker__label"><span>6Wire</span> Live</div>
+      <div class="ticker__viewport" id="ticker-viewport">
+        <div class="ticker__track" id="ticker-track"></div>
+      </div>
+      <button class="icon-btn icon-btn--sm ticker__pause" id="ticker-pause" type="button" aria-label="Pause ticker" aria-pressed="false" title="Pause or resume ticker (T)"></button>
+    </footer>
+  </div>
+
+  <!-- ============================= SETTINGS ============================= -->
+  <dialog class="settings" id="settings" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form">
+      <header class="settings__head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="icon-btn icon-btn--sm" id="settings-close" type="submit" value="close" aria-label="Close settings"></button>
+      </header>
+
+      <fieldset>
+        <legend>Appearance</legend>
+        <div class="segmented" role="radiogroup" aria-label="Theme">
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        </div>
+        <label class="switch"><input type="checkbox" name="clock24h"><span>24-hour clock</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Top stories</legend>
+        <label class="field">
+          <span>Seconds per story</span>
+          <input type="number" name="rotateSeconds" min="5" max="120" step="1" inputmode="numeric">
+        </label>
+        <div class="checks" id="settings-categories" role="group" aria-label="News categories"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Panels</legend>
+        <label class="switch"><input type="checkbox" name="markets"><span>Show markets</span></label>
+        <label class="switch"><input type="checkbox" name="ticker"><span>Show headline ticker</span></label>
+      </fieldset>
+
+      <div class="settings__keys">
+        <p><kbd>F</kbd> full screen · <kbd>S</kbd> settings · <kbd>←</kbd> <kbd>→</kbd> stories · <kbd>Space</kbd> pause stories · <kbd>T</kbd> pause ticker</p>
+        <p id="settings-override" hidden>Some options are fixed by this page's address and will return on reload.</p>
+      </div>
+
+      <footer class="settings__foot">
+        <button class="btn btn--ghost" type="button" id="settings-reset">Reset to defaults</button>
+        <button class="btn" type="submit" value="close">Done</button>
+      </footer>
+
+      <p class="settings__credits">
+        Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) ·
+        Alerts from <a href="https://weather.gc.ca" target="_blank" rel="noopener">Environment and Climate Change Canada</a> ·
+        Transit and road data from the TTC, Metrolinx and the City of Toronto (Open Government Licence – Toronto) ·
+        Exchange rate from the <a href="https://www.bankofcanada.ca" target="_blank" rel="noopener">Bank of Canada</a> ·
+        Crypto data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.
+        Headlines belong to their publishers and link to the original articles. No tracking, no advertising.
+      </p>
+    </form>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">6Wire Live needs JavaScript to show live news, weather, markets and transit. Visit <a href="https://www.6wire.ca">6wire.ca</a> for the latest stories.</p>
+  </noscript>
+</body>
+</html>
