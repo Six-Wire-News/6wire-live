@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-27T20:50:20.020Z",
+ "generatedAt": "2026-11-28T21:15:17.843Z",
  "disclaimer": "Market data is delayed and provided for information only — not for trading.",
  "quotes": [
   {
@@ -40,12 +40,12 @@
    "sourceUrl": "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/",
    "delayed": true,
    "status": "ok",
-   "price": 0.7021,
-   "changePct": -0.17062420019907434,
-   "asOf": "2026-11-26T16:30:00-05:00",
-   "asOfLabel": "2026-11-26",
+   "price": 0.7019,
+   "changePct": -0.028485970659447087,
+   "asOf": "2026-11-27T16:30:00-05:00",
+   "asOfLabel": "2026-11-27",
    "note": "Daily average rate",
-   "fetchedAt": "2026-11-27T20:50:19.869Z"
+   "fetchedAt": "2026-11-28T21:15:17.706Z"
   },
   {
    "id": "btc",
@@ -53,11 +53,11 @@
    "sourceUrl": "https://www.coingecko.com",
    "delayed": true,
    "status": "ok",
-   "price": 85104,
-   "changePct": -1.609874637753056,
-   "asOf": "2026-11-27T20:49:57.000Z",
+   "price": 84618,
+   "changePct": -0.6803935254349007,
+   "asOf": "2026-11-28T21:14:39.000Z",
    "note": "24-hour change",
-   "fetchedAt": "2026-11-27T20:50:20.020Z"
+   "fetchedAt": "2026-11-28T21:15:17.842Z"
   },
   {
    "id": "gold",

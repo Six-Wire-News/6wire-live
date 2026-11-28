@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-27T20:50:19.558Z",
+ "generatedAt": "2026-11-28T21:15:17.386Z",
  "sources": {
   "go": {
    "name": "GO Transit",
@@ -16,7 +16,7 @@
    "licence": "Open Government Licence – Toronto",
    "ok": true,
    "configured": true,
-   "fetchedAt": "2026-11-27T20:50:19.770Z",
+   "fetchedAt": "2026-11-28T21:15:17.664Z",
    "error": null
   },
   "roads": {
@@ -25,7 +25,7 @@
    "licence": "Open Government Licence – Toronto",
    "ok": true,
    "configured": true,
-   "fetchedAt": "2026-11-27T20:50:22.431Z",
+   "fetchedAt": "2026-11-28T21:15:21.042Z",
    "error": null
   }
  },
@@ -46,30 +46,20 @@
    "url": "https://www.ttc.ca/service-alerts"
   },
   {
-   "id": "ttc-2ad9973c812f",
+   "id": "ttc-7c14daff53a3",
    "agency": "ttc",
-   "title": "24 Victoria Park: Detour via Yorkland Blvd, Yorkland Rd and Don Mills Rd due to a blocked road.",
-   "description": "",
-   "effect": "DETOUR",
-   "label": "Detour",
-   "major": false,
+   "title": "Line 2 Bloor-Danforth: There is",
+   "description": "There is no subway service on Line 2 Bloor-Danforth between Warden and Kennedy stations due to planned track work. Shuttle buses are running. Follow the station signs or speak to a TTC employee for help. Service will resume November 30.",
+   "effect": "NO_SERVICE",
+   "label": "No service",
+   "major": true,
    "routes": [
-    "24"
-   ],
-   "start": null,
-   "end": null,
-   "url": "https://www.ttc.ca/service-alerts"
-  },
-  {
-   "id": "ttc-85a69c11fdd9",
-   "agency": "ttc",
-   "title": "167 Pharmacy North: Detour via Consumers Rd due to a blocked road.",
-   "description": "",
-   "effect": "DETOUR",
-   "label": "Detour",
-   "major": false,
-   "routes": [
-    "167"
+    "8",
+    "905",
+    "117",
+    "986",
+    "943",
+    "86"
    ],
    "start": null,
    "end": null,
@@ -126,21 +116,6 @@
    "url": "https://www.ttc.ca/service-alerts"
   },
   {
-   "id": "ttc-cbe1c1c5b5b4",
-   "agency": "ttc",
-   "title": "29 Dufferin: Detour via Princess Margaret Blvd and Manitoba Dr due to an event.",
-   "description": "",
-   "effect": "DETOUR",
-   "label": "Detour",
-   "major": false,
-   "routes": [
-    "29"
-   ],
-   "start": null,
-   "end": null,
-   "url": "https://www.ttc.ca/service-alerts"
-  },
-  {
    "id": "ttc-5495880b824b",
    "agency": "ttc",
    "title": "305 Dundas: Detour eastbound via Parliament St and Gerrard St E while we respond to a medical emergency.",
@@ -156,15 +131,15 @@
    "url": "https://www.ttc.ca/service-alerts"
   },
   {
-   "id": "ttc-f2adaedb8619",
+   "id": "ttc-2fd5457a58df",
    "agency": "ttc",
-   "title": "102 Markham Rd: Detour via Highway 7, Wootten Way, Fincham, 16th Ave, Williamson Rd, Bur Oak Ave and Markham Rd due to an event.",
+   "title": "82 Rosedale: Detour eastbound via Sherbourne St, Maple Ave and Glen Rd due to construction.",
    "description": "",
    "effect": "DETOUR",
    "label": "Detour",
    "major": false,
    "routes": [
-    "102"
+    "82"
    ],
    "start": null,
    "end": null,
@@ -180,6 +155,21 @@
    "major": false,
    "routes": [
     "504"
+   ],
+   "start": null,
+   "end": null,
+   "url": "https://www.ttc.ca/service-alerts"
+  },
+  {
+   "id": "ttc-0a7a4738694d",
+   "agency": "ttc",
+   "title": "82 Rosedale: Detour westbound via Glen Rd, Elm Rd and Sherbourne St due to construction.",
+   "description": "",
+   "effect": "DETOUR",
+   "label": "Detour",
+   "major": false,
+   "routes": [
+    "82"
    ],
    "start": null,
    "end": null,
@@ -303,9 +293,9 @@
    "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
   },
   {
-   "id": "road-e03986e2f139",
+   "id": "road-4624fb9dc04e",
    "agency": "roads",
-   "title": "Park Lawn Rd — at Park Lawn Gardiner W Ramp",
+   "title": "Gardiner E Park Lawn Rd Ramp — at Park Lawn Rd",
    "description": "Long Duration Closure of the Parklawn Rd. North & South on ramp to the Gardiner Expressway Westbound. Closure one of the left turn lanes from the Eastbound Gardiner Expressway off ramp to Northbound Parklawn Rd.",
    "label": "Lane restrictions",
    "major": false,
@@ -316,9 +306,9 @@
    "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
   },
   {
-   "id": "road-4624fb9dc04e",
+   "id": "road-e03986e2f139",
    "agency": "roads",
-   "title": "Gardiner E Park Lawn Rd Ramp — at Park Lawn Rd",
+   "title": "Park Lawn Rd — at Park Lawn Gardiner W Ramp",
    "description": "Long Duration Closure of the Parklawn Rd. North & South on ramp to the Gardiner Expressway Westbound. Closure one of the left turn lanes from the Eastbound Gardiner Expressway off ramp to Northbound Parklawn Rd.",
    "label": "Lane restrictions",
    "major": false,
@@ -381,6 +371,32 @@
    "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
   },
   {
+   "id": "road-8e75b698c552",
+   "agency": "roads",
+   "title": "Gardiner Expressway eastbound — Royal York Rd to Park Lawn Rd",
+   "description": "Bridge work.",
+   "label": "Lane restrictions",
+   "major": false,
+   "expressway": true,
+   "routes": [],
+   "start": "2026-11-28T04:00:00.000Z",
+   "end": "2026-12-02T10:00:00.000Z",
+   "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
+  },
+  {
+   "id": "road-27f05dcc7dd4",
+   "agency": "roads",
+   "title": "Highway 404 northbound — at Don Valley Parkway northbound",
+   "description": "Verifying existing ITS infrastructure along the DVP. From Highway 401 to Eastern Ave. Will stop on the shoulder for very short duration (under 30 mins). No actual lane or shoulder will be closed. Vehicle will be 100% within the shoulder",
+   "label": "Lane restrictions",
+   "major": false,
+   "expressway": true,
+   "routes": [],
+   "start": "2026-11-26T15:00:00.000Z",
+   "end": "2026-12-03T19:00:00.000Z",
+   "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
+  },
+  {
    "id": "road-f360bd825799",
    "agency": "roads",
    "title": "Don Valley Parkway northbound — Lawrence Ave E to Highway 404 northbound",
@@ -407,19 +423,6 @@
    "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
   },
   {
-   "id": "road-27f05dcc7dd4",
-   "agency": "roads",
-   "title": "Highway 404 northbound — at Don Valley Parkway northbound",
-   "description": "Verifying existing ITS infrastructure along the DVP. From Highway 401 to Eastern Ave. Will stop on the shoulder for very short duration (under 30 mins). No actual lane or shoulder will be closed. Vehicle will be 100% within the shoulder",
-   "label": "Lane restrictions",
-   "major": false,
-   "expressway": true,
-   "routes": [],
-   "start": "2026-11-26T15:00:00.000Z",
-   "end": "2026-12-03T19:00:00.000Z",
-   "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
-  },
-  {
    "id": "road-ead33c3a6369",
    "agency": "roads",
    "title": "Don Valley Parkway northbound — at Lake Shore Blvd East Trl",
@@ -433,29 +436,16 @@
    "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
   },
   {
-   "id": "road-92bf0143c2e0",
+   "id": "road-3fcc0e9854ef",
    "agency": "roads",
-   "title": "Kipling S Gardiner C E Ramp — at Kipling Ave",
-   "description": "Bridge work.",
+   "title": "Lake Shore Blvd eastbound — Don Valley Parkway northbound to Carlaw Ave",
+   "description": "Intermittent lane closures are required to facilitate the City inspection and handover of the Wet utilities . Lane closures will not be continuous and will be implemented only as required during active work operations. At no time will more…",
    "label": "Lane restrictions",
    "major": false,
    "expressway": true,
    "routes": [],
-   "start": "2026-11-24T04:00:00.000Z",
-   "end": "2026-11-28T10:00:00.000Z",
-   "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
-  },
-  {
-   "id": "road-b5e2a5673b76",
-   "agency": "roads",
-   "title": "Gardiner Expressway eastbound — CP rail corridor to Royal York Rd",
-   "description": "Bridge work.",
-   "label": "Lane restrictions",
-   "major": false,
-   "expressway": true,
-   "routes": [],
-   "start": "2026-11-17T03:00:00.000Z",
-   "end": "2026-11-28T10:00:00.000Z",
+   "start": "2026-11-10T14:00:00.000Z",
+   "end": "2026-12-31T19:30:00.000Z",
    "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/restrictions-map/"
   }
  ]

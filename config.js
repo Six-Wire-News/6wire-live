@@ -55,7 +55,12 @@ export const CONFIG = {
     refreshMinutes: 5,      // how often the browser re-reads data/news.json
     staleMinutes: 45,       // older than this => "stale" warning
     maxAgeHours: 72,        // collector drops stories older than this
-    maxItems: 36,
+    maxItems: 50,
+    // The main screen rotates ONLY stories from these feed ids; every other
+    // feed supplies the ticker. If these feeds have nothing at all, the main
+    // screen falls back to the other sources rather than going blank.
+    // Use [] to rotate stories from every feed.
+    mainSources: ['6wire'],
     summaryLength: 260,
     showQr: true,
     categories: [
@@ -74,6 +79,7 @@ export const CONFIG = {
      *             images. When false the story is shown as a typographic card.
      *  imageExclude — regular expression; matching image URLs are not used.
      *  max      — cap on stories taken from this feed per run.
+     *  maxAgeHours — keep this feed's stories longer than news.maxAgeHours.
      *  requireSyndicationFlag — keep only items the publisher marks
      *             <dc:rights>Syndication Allowed</dc:rights>.
      *  categoryMap — map the feed's own item categories onto dashboard ones.
@@ -85,7 +91,7 @@ export const CONFIG = {
       {
         id: '6wire', name: '6Wire', homepage: 'https://www.6wire.ca',
         url: 'https://www.6wire.ca/feeds/posts/default?alt=rss',
-        category: 'toronto', images: true, max: 10, priority: true,
+        category: 'toronto', images: true, max: 25, maxAgeHours: 168, priority: true,
         // Skip auto-generated "headline card" graphics: they repeat the headline as
         // text inside the picture. Real photos are shown.
         imageExclude: '/card\.(png|jpe?g|webp)$',
@@ -233,6 +239,19 @@ export const CONFIG = {
   /* ------------------------------------------------------------------ */
   /* Optional modules — see assets/js/modules/registry.js                 */
   /* ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ */
+  /* Welcome video — plays once per browser session when the page opens.  */
+  /* It is a YouTube embed (privacy-enhanced youtube-nocookie.com player); */
+  /* nothing is requested from YouTube when this is disabled or skipped    */
+  /* with ?intro=0. Browsers only allow it to start muted.                */
+  /* ------------------------------------------------------------------ */
+  intro: {
+    enabled: true,
+    youtubeId: 'tO0NnQi7yqQ',
+    title: 'Welcome to 6wire news',
+    maxSeconds: 180,        // safety net: close even if the player never reports the end
+  },
+
   modules: {
     airQuality: true,       // Open-Meteo air quality (shown in the weather panel)
     sportsScores: false,

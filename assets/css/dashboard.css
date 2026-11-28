@@ -518,3 +518,32 @@ html[data-kiosk='on'] .ticker.is-paused .ticker__track { animation-play-state: p
 @media (min-width: 560px) and (max-width: 899px) {
   .markets__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* ---------------------------- welcome video ---------------------------- */
+
+.intro {
+  position: fixed; inset: 0; z-index: 300;
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  background: #0B0F14; color: #F2F4F7;
+}
+.intro[hidden] { display: none; }
+.intro__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 1.25rem; border-bottom: 1px solid rgba(242, 244, 247, 0.12);
+}
+.intro__title { margin: 0; font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.01em; }
+.intro__actions { display: flex; gap: 0.6rem; }
+.intro__btn {
+  font: 600 0.95rem/1 var(--font-ui); color: #F2F4F7; background: transparent;
+  border: 1px solid rgba(242, 244, 247, 0.35); border-radius: var(--radius);
+  padding: 0.7rem 1.1rem; min-height: 2.75rem; cursor: pointer;
+}
+.intro__btn:hover { background: #1E293B; border-color: #F2F4F7; }
+.intro__btn--primary { background: var(--red); border-color: var(--red); }
+.intro__btn--primary:hover { background: var(--red-deep); border-color: var(--red-deep); }
+.intro__frame { min-height: 0; background: #000; }
+.intro__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 899px) {
+  .intro__title { font-size: 0.95rem; }
+  .intro__bar { padding: 0.6rem 0.9rem; }
+}

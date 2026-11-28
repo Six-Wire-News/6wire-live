@@ -14,7 +14,8 @@ Hosted on GitHub Pages at **https://live.6wire.ca**.
 - Dark and light themes, kiosk mode, 1080p → 4K auto-scaling, mobile layout
 
 No framework, no build step, no backend, no tracking, no ads, no third-party
-scripts. Plain HTML, CSS and ES modules.
+scripts. Plain HTML, CSS and ES modules. The one exception is the optional
+welcome video, a YouTube embed described under "Welcome video" below.
 
 ---
 
@@ -124,6 +125,7 @@ run takes about a minute.
 | `?demo=1`       | Clearly labelled sample data for development and testing            |
 | `?rotate=20`    | Seconds per story (5–120)                                           |
 | `?clock=24`     | 24-hour clock (`12` for a.m./p.m.)                                  |
+| `?intro=0`      | Skip the welcome video (`?intro=1` forces it to play)               |
 
 Combine them: `https://live.6wire.ca/?kiosk=1&theme=dark&rotate=20`
 
@@ -286,8 +288,28 @@ published as `"status": "unavailable"`.
   omitted, so an empty list is never mistaken for "all clear".
 
 **Security.** A strict Content-Security-Policy allows only this site's own
-scripts and styles. Feed text is always inserted as text, never as HTML, and
+scripts and styles, plus one frame source: the welcome video player. Feed text is always inserted as text, never as HTML, and
 only `http(s)` links are made clickable.
+
+**Main screen sources.** The rotating main screen shows only stories from the
+feeds listed in `news.mainSources` in `config.js` (by default `['6wire']`, the
+6wire.ca feed, newest first, up to 25 stories from the last 7 days). Every other
+feed supplies the ticker only. If the main sources have no stories at all, the
+main screen falls back to the other feeds instead of going blank. Set
+`mainSources: []` to rotate stories from every feed.
+
+**Welcome video.** When the page opens, the YouTube video set in `intro` in
+`config.js` plays full-screen once per browser session, then closes itself.
+Browsers do not let a page start a video with sound, so it starts muted with a
+"Turn sound on" button; Skip or Escape closes it. It is not shown in demo mode,
+offline, or when the viewer has asked for reduced motion.
+
+This is the one third-party embed on the site. It uses YouTube's
+privacy-enhanced player (`youtube-nocookie.com`), and the player is only
+created when the video will actually play, so nothing is requested from YouTube
+otherwise. While it plays, YouTube receives the viewer's IP address and may
+store data in the browser, under Google's terms. Set `intro.enabled: false` to
+remove it, or use `?intro=0` on a single screen.
 
 ---
 

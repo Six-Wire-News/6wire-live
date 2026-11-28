@@ -7,3 +7,6 @@ Thumbs.db
 .env.*
 data/*.tmp
 .claude/
+
+# Intro video (Remotion)
+intro-video/out/

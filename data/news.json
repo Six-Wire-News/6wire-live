@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-11-27T20:50:20.087Z",
+ "generatedAt": "2026-11-28T21:15:17.863Z",
  "sources": [
   {
    "id": "6wire",
    "name": "6Wire",
    "homepage": "https://www.6wire.ca",
    "ok": true,
-   "count": 1,
-   "fetchedAt": "2026-11-27T20:50:20.087Z",
+   "count": 15,
+   "fetchedAt": "2026-11-28T21:15:17.585Z",
    "error": null
   },
   {
@@ -15,8 +15,8 @@
    "name": "City of Toronto",
    "homepage": "https://www.toronto.ca/news/",
    "ok": true,
-   "count": 4,
-   "fetchedAt": "2026-11-27T20:50:19.691Z",
+   "count": 3,
+   "fetchedAt": "2026-11-28T21:15:17.521Z",
    "error": null
   },
   {
@@ -25,7 +25,7 @@
    "homepage": "https://news.ontario.ca",
    "ok": true,
    "count": 4,
-   "fetchedAt": "2026-11-27T20:50:19.759Z",
+   "fetchedAt": "2026-11-28T21:15:17.639Z",
    "error": null
   },
   {
@@ -34,7 +34,7 @@
    "homepage": "https://www.canada.ca/en/news.html",
    "ok": true,
    "count": 3,
-   "fetchedAt": "2026-11-27T20:50:19.908Z",
+   "fetchedAt": "2026-11-28T21:15:17.862Z",
    "error": null
   },
   {
@@ -43,7 +43,7 @@
    "homepage": "https://www.cbc.ca/news/canada/toronto",
    "ok": true,
    "count": 6,
-   "fetchedAt": "2026-11-27T20:50:19.752Z",
+   "fetchedAt": "2026-11-28T21:15:17.580Z",
    "error": null
   },
   {
@@ -52,7 +52,7 @@
    "homepage": "https://www.cbc.ca/news/canada",
    "ok": true,
    "count": 4,
-   "fetchedAt": "2026-11-27T20:50:19.805Z",
+   "fetchedAt": "2026-11-28T21:15:17.624Z",
    "error": null
   },
   {
@@ -61,7 +61,7 @@
    "homepage": "https://www.cbc.ca/news/world",
    "ok": true,
    "count": 4,
-   "fetchedAt": "2026-11-27T20:50:19.733Z",
+   "fetchedAt": "2026-11-28T21:15:17.575Z",
    "error": null
   },
   {
@@ -69,8 +69,8 @@
    "name": "CBC News",
    "homepage": "https://www.cbc.ca/news/business",
    "ok": true,
-   "count": 3,
-   "fetchedAt": "2026-11-27T20:50:19.754Z",
+   "count": 4,
+   "fetchedAt": "2026-11-28T21:15:17.673Z",
    "error": null
   },
   {
@@ -79,7 +79,7 @@
    "homepage": "https://www.cbc.ca/news/science",
    "ok": true,
    "count": 4,
-   "fetchedAt": "2026-11-27T20:50:19.750Z",
+   "fetchedAt": "2026-11-28T21:15:17.577Z",
    "error": null
   },
   {
@@ -88,82 +88,178 @@
    "homepage": "https://www.cbc.ca/sports",
    "ok": true,
    "count": 3,
-   "fetchedAt": "2026-11-27T20:50:19.973Z",
+   "fetchedAt": "2026-11-28T21:15:17.648Z",
    "error": null
   }
  ],
  "items": [
   {
-   "id": "7d48bf39043d",
-   "title": "Blue Jays announce 5-year, $80M US contract with Japanese right-hander Kaima Taira",
-   "summary": "Toronto Blue Jays have made their signing of Japanese pitcher Kaima Taira official. The Blue Jays announced in a statement Friday that they have signed the right-hander to a $80 million US, five-year contract. Taira is scheduled to be introduced by the team…",
-   "url": "https://www.cbc.ca/sports/baseball/mlb/kaima-taira-toronto-blue-jays-contract-9.7439352?cmp=rss",
+   "id": "282cb666373a",
+   "title": "Six suspects sought in Yonge and Sherwood jewellery-store robbery",
+   "summary": "Handout / Toronto Police Service The Toronto Police Service is asking the public to help identify six people after a jewellery-store robbery on Thursday afternoon near Yonge Street and Sherwood Avenue. Police say officers were sent to the area at about 4:30…",
+   "url": "https://www.6wire.ca/2026/11/yonge-sherwood-robbery.html",
    "image": "",
    "category": "toronto",
-   "source": "CBC Toronto",
-   "sourceId": "cbc-toronto",
-   "sourceUrl": "https://www.cbc.ca/news/canada/toronto",
-   "published": "2026-11-27T20:11:12.000Z"
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-28T21:12:32.000Z"
   },
   {
-   "id": "2b3ce4a8abba",
-   "title": "Ontario’s $4 Million Investment Expands Access to Natural Gas in Tweed",
-   "summary": "New expansion project delivers affordable and reliable natural gas to more homes, farms and businesses",
-   "url": "https://news.ontario.ca/en/release/1008333/ontarios_4_million_investment_expands_access_to_natural_gas_in_tweed",
+   "id": "2ffb8355b597",
+   "title": "Woman in her 70s critically injured in St. Clair West streetcar collision",
+   "summary": "CP24 reports that a woman in her 70s is in hospital after a 512 St. Clair streetcar struck her on Saturday morning. Toronto paramedics told the newsroom she has “severe, life-threatening injuries.” Toronto police said they were called shortly before 10 a.m…",
+   "url": "https://www.6wire.ca/2026/11/st-clair-streetcar.html",
    "image": "",
-   "category": "ontario",
-   "source": "Ontario Newsroom",
-   "sourceId": "ontario-newsroom",
-   "sourceUrl": "https://news.ontario.ca",
-   "published": "2026-11-27T20:15:00.000Z"
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-28T19:16:46.000Z"
   },
   {
-   "id": "b0b627657977",
-   "title": "CBSA reminds travellers of upcoming closure of the Remote Area Border Crossing Program and expansion of telephone reporting",
-   "summary": "",
-   "url": "https://www.canada.ca/en/border-services-agency/news/2026/11/cbsa-reminds-travellers-of-upcoming-closure-of-the-remote-area-border-crossing-program-and-expansion-of-telephone-reporting.html",
+   "id": "55c31579ae2d",
+   "title": "TTC CEO Mandeep Lali faces internal pushback over a senior-staff overhaul",
+   "summary": "CBC News reports that TTC CEO Mandeep Lali’s effort to reshape the transit agency is meeting criticism and resistance from inside the organization. People who spoke to the newsroom also said he has not built the political relationships an overhaul of that…",
+   "url": "https://www.6wire.ca/2026/11/ttc-lali.html",
    "image": "",
-   "category": "canada",
-   "source": "Government of Canada",
-   "sourceId": "canada-news",
-   "sourceUrl": "https://www.canada.ca/en/news.html",
-   "published": "2026-11-27T20:30:50.000Z"
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-28T07:47:55.000Z"
   },
   {
-   "id": "fac18564cab6",
-   "title": "'Breast bowl' from Marie-Antoinette's pleasure dairy sets new record at auction",
-   "summary": "A rare porcelain \"breast bowl\" — an unconventionally shaped drinking vessel that Louis XVI commissioned for Marie-Antoinette — has sold for a record-setting price at auction in Paris.",
-   "url": "https://www.cbc.ca/news/entertainment/auction-breast-bowl-jatte-teton-marie-antoinette-9.7438830?cmp=rss",
-   "image": "",
-   "category": "world",
-   "source": "CBC News",
-   "sourceId": "cbc-world",
-   "sourceUrl": "https://www.cbc.ca/news/world",
-   "published": "2026-11-27T18:55:55.000Z"
-  },
-  {
-   "id": "f1dc169cee61",
-   "title": "Canada Post narrows Q3 loss to $451M as parcel and flyer business picks up",
-   "summary": "The third-quarter loss is an improvement of nearly 17 per cent, compared with the $541-million loss in the same period last year. The postal carrier has been struggling as fewer people send letter mail.",
-   "url": "https://www.cbc.ca/news/business/canada-post-results-q3-2026-9.7439127?cmp=rss",
+   "id": "c93cf35e16bb",
+   "title": "Toronto rug supplier Amskor sues Costco Canada over returns",
+   "summary": "A North York rug company has taken Costco Wholesale Canada Ltd. to court over the cost of product returns, Global News reports, in a Canadian Press story by Tara Deschamps. Amskor Corp., which sells rugs under the CAM Living name, filed the claim in an…",
+   "url": "https://www.6wire.ca/2026/11/amskor-costco.html",
    "image": "",
    "category": "business",
-   "source": "CBC News",
-   "sourceId": "cbc-business",
-   "sourceUrl": "https://www.cbc.ca/news/business",
-   "published": "2026-11-27T19:23:46.000Z"
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-28T03:12:19.000Z"
   },
   {
-   "id": "e02028de8528",
-   "title": "New study says Earth’s frozen water system is at a breaking point",
-   "summary": "University of Saskatchewan professor John Pomeroy is among 31 experts involved in a new study, published in Science, that says humanity has already exceeded the safe operating space for Earth’s cryosphere, the planet's frozen water system that includes…",
-   "url": "https://www.cbc.ca/news/canada/saskatchewan/earth-frozen-water-system-breaking-point-9.7436890?cmp=rss",
+   "id": "f57abb3976af",
+   "title": "Suspect charged after fatal TTC bus stabbing near Eglinton and Falmouth",
+   "summary": "Handout / Toronto Police Service Global News reported Friday that a man had died after a stabbing on a TTC bus in Scarborough the night before. The Toronto Police Service says officers were sent to Eglinton Avenue East, near Falmouth Avenue, at about 10:04…",
+   "url": "https://www.6wire.ca/2026/11/eglinton-falmouth-stabbing.html",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj8FF4CgmCyG2sE9DVha638eAR2hDMlc10MN7zca6ZmGwealYmygzcc-jUY61OgCLQKMBfW355wnr8HWnxIHh3hbJTvBkorJ0udDSXcSgCYt8ZMN6Oe4TGaUQItu-dp0PeDyq9OgAmDO7wqU1TMNIhSe2yI8CEu321lKTq6PwnkpO1ZX2scpKLdsN_I4f0/s1600/featured.jpg",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-28T02:52:25.000Z"
+  },
+  {
+   "id": "14696494f2d5",
+   "title": "One in three Ontario Grade 3 students missed the 2018 reading standard",
+   "summary": "NOW Toronto has picked up two new papers from the Aristotle Foundation for Public Policy on early-grade reading across Canada. The first, One in Three 9-Year-Old Canadians Cannot Read ( PDF ), was published on November 13 by David Livingstone, David Hunt and…",
+   "url": "https://www.6wire.ca/2026/11/grade3-reading.html",
    "image": "",
-   "category": "technology",
-   "source": "CBC News",
-   "sourceId": "cbc-technology",
-   "sourceUrl": "https://www.cbc.ca/news/science",
-   "published": "2026-11-27T11:00:00.000Z"
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-28T02:33:18.000Z"
+  },
+  {
+   "id": "ef1f33c5e857",
+   "title": "City credit-card records include Jays tickets and a disputed Tinder charge",
+   "summary": "CBC News has gone through the City of Toronto’s public purchasing-card records and flagged hundreds of charges that, on their face, are hard to explain. They include Blue Jays tickets, a set of drums and a Tinder bill that was later disputed. The transactions…",
+   "url": "https://www.6wire.ca/2026/11/city-hall-credit-cards.html",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-28T02:23:52.000Z"
+  },
+  {
+   "id": "70c1e4a3d74a",
+   "title": "51 new supportive homes open at Wardlaw Residences in Rexdale",
+   "summary": "Fifty-one new supportive homes are now open in Rexdale, after the City of Toronto, the federal government and Youth Without Shelter marked the opening of Wardlaw Residences on Thursday. The building, at 9 Wardlaw Crescent, is meant for people who are homeless…",
+   "url": "https://www.6wire.ca/2026/11/supportive-homes-rexdale.html",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-27T22:51:20.000Z"
+  },
+  {
+   "id": "78d19098e473",
+   "title": "City staff propose a 3.75% rise in 2027 waste and water rates",
+   "summary": "City staff want an interim 3.75 per cent increase in Toronto’s waste and water rates for 2027. The recommendation, published in a staff report on Tuesday, heads first to the Executive Committee on December 1, then to City Council on December 9 and 10. Final…",
+   "url": "https://www.6wire.ca/2026/11/2027-waste-water-rates.html",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-27T22:33:16.000Z"
+  },
+  {
+   "id": "281a7eecea4c",
+   "title": "Toronto's first electric ferry is due to arrive in the coming days",
+   "summary": "The first new boat in the Toronto Island ferry fleet in more than 60 years is nearly here. In a media advisory on Wednesday, the City of Toronto said Lady of the Quays, its first electric ferry, was scheduled to reach the harbour in the coming days. It is the…",
+   "url": "https://www.6wire.ca/2026/11/lady-of-the-quays.html",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-27T22:22:09.000Z"
+  },
+  {
+   "id": "e3fdc3bfafea",
+   "title": "Cavalcade of Lights returns to Nathan Phillips Square on Saturday",
+   "summary": "Toronto’s official Christmas tree is due to be lit at 6:30 p.m. Saturday as Cavalcade of Lights opens at Nathan Phillips Square. The City confirmed the free opening-night celebration in a release on Thursday. Desjardins Financial Group is presenting the…",
+   "url": "https://www.6wire.ca/2026/11/cavalcade-of-lights.html",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-27T22:11:59.000Z"
+  },
+  {
+   "id": "d44d886a243a",
+   "title": "Park Lawn's westbound Gardiner on-ramp reopens two months early",
+   "summary": "The westbound on-ramp from Park Lawn Road onto the Gardiner Expressway is open again, two months sooner than the City of Toronto had planned. Crews cleared the ramp to traffic at 6 a.m. Friday, after finishing a bridge replacement over Mimico Creek ahead of…",
+   "url": "https://www.6wire.ca/2026/11/park-lawn-gardiner-ramp.html",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-27T22:01:42.000Z"
+  },
+  {
+   "id": "65f4c795b9ce",
+   "title": "Frozen pipes remain a risk even in a milder El Niño winter",
+   "summary": "A milder winter would be welcome, but it does not take a long cold stretch to freeze a household pipe. In a media advisory issued Wednesday, the City of Toronto said this year's El Niño pattern is expected to produce a milder season overall, while warning…",
+   "url": "https://www.6wire.ca/2026/11/frozen-pipes.html",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-27T21:51:20.000Z"
+  },
+  {
+   "id": "02f72ec4ae8d",
+   "title": "Toronto winter forecast: milder, with snow that may not last",
+   "summary": "The coming winter in Toronto and the GTA is favoured to run milder than usual, according to The Weather Network's 2026-27 winter outlook , published November 25. A potent El Niño is the main influence. blogTO , writing up the same outlook, said the season…",
+   "url": "https://www.6wire.ca/2026/11/toronto-winter-forecast.html",
+   "image": "",
+   "category": "toronto",
+   "source": "6Wire",
+   "sourceId": "6wire",
+   "sourceUrl": "https://www.6wire.ca",
+   "published": "2026-11-27T21:36:20.000Z"
   },
   {
    "id": "1b78a194c52e",
@@ -178,16 +274,100 @@
    "published": "2026-11-27T18:40:20.000Z"
   },
   {
-   "id": "69b2c942aaf5",
-   "title": "'I agree with the Premier': Ontario gaming minister looks to tighten regulations on gambling ads",
-   "summary": "Ontario's minister of tourism, culture and gaming said the province is doing everything it can to improve how it regulates online gaming ads, after the premier called the ads \"out of control\" earlier this week.",
-   "url": "https://www.cbc.ca/news/canada/toronto/ontario-gaming-minister-gambling-ads-9.7438853?cmp=rss",
+   "id": "5271d2d74443",
+   "title": "Brampton mayor seeking more seats on Peel Regional Council",
+   "summary": "Brampton is asking the province for two additional seats on Peel Regional Council, with Mayor Patrick Brown arguing that the city’s growing population is underrepresented.",
+   "url": "https://www.cbc.ca/news/canada/toronto/brampton-peel-regional-council-seats-9.7440052?cmp=rss",
    "image": "",
    "category": "toronto",
    "source": "CBC Toronto",
    "sourceId": "cbc-toronto",
    "sourceUrl": "https://www.cbc.ca/news/canada/toronto",
-   "published": "2026-11-27T17:13:45.000Z"
+   "published": "2026-11-28T20:20:54.000Z"
+  },
+  {
+   "id": "2b3ce4a8abba",
+   "title": "Ontario’s $4 Million Investment Expands Access to Natural Gas in Tweed",
+   "summary": "New expansion project delivers affordable and reliable natural gas to more homes, farms and businesses",
+   "url": "https://news.ontario.ca/en/release/1008333/ontarios_4_million_investment_expands_access_to_natural_gas_in_tweed",
+   "image": "",
+   "category": "ontario",
+   "source": "Ontario Newsroom",
+   "sourceId": "ontario-newsroom",
+   "sourceUrl": "https://news.ontario.ca",
+   "published": "2026-11-27T20:15:00.000Z"
+  },
+  {
+   "id": "85faeae7abde",
+   "title": "Danielle Smith walks back health minister's comments on abortion 'review'",
+   "summary": "The day after Alberta's health minister talked about a “review” of abortion services in the province, the premier said her government was only looking into concerns about third-trimester procedures.",
+   "url": "https://www.cbc.ca/news/canada/calgary/danielle-smith-walks-back-health-minister-s-comments-on-abortion-review-9.7440565?cmp=rss",
+   "image": "",
+   "category": "canada",
+   "source": "CBC News",
+   "sourceId": "cbc-canada",
+   "sourceUrl": "https://www.cbc.ca/news/canada",
+   "published": "2026-11-28T20:53:05.000Z"
+  },
+  {
+   "id": "a7fb8c83bfef",
+   "title": "Student-led protests in Albania turn violent as thousands call for prime minister to resign",
+   "summary": "Clashes broke out Saturday between police and protesters in the Albanian capital, Tirana, as thousands of people called for the resignation of Prime Minister Edi Rama, the latest in a long series of anti-government protests.",
+   "url": "https://www.cbc.ca/news/world/albania-student-protest-violence-9.7440320?cmp=rss",
+   "image": "",
+   "category": "world",
+   "source": "CBC News",
+   "sourceId": "cbc-world",
+   "sourceUrl": "https://www.cbc.ca/news/world",
+   "published": "2026-11-28T16:08:54.000Z"
+  },
+  {
+   "id": "e848b30419c9",
+   "title": "Did that tip seem steep? The math might have included the tax",
+   "summary": "You've heard of \"tipflation\" and \"tip creep.\" But what may not be clear when you're prompted to tip your barista, hairdresser or even your mechanic is that you're often tipping on the total — tax included.",
+   "url": "https://www.cbc.ca/radio/costofliving/tipping-on-tax-9.7430587?cmp=rss",
+   "image": "",
+   "category": "business",
+   "source": "CBC News",
+   "sourceId": "cbc-business",
+   "sourceUrl": "https://www.cbc.ca/news/business",
+   "published": "2026-11-28T09:00:00.000Z"
+  },
+  {
+   "id": "c12dd38204de",
+   "title": "Building a neutrino telescope off the B.C. coast, and more",
+   "summary": "Plus: prehistoric rodents of unusual size, deep-sea creatures, wingless queen ants and West Coast flood risk",
+   "url": "https://www.cbc.ca/radio/quirks/neutrino-king-tides-wingless-ant-9.7438882?cmp=rss",
+   "image": "",
+   "category": "technology",
+   "source": "CBC News",
+   "sourceId": "cbc-technology",
+   "sourceUrl": "https://www.cbc.ca/news/science",
+   "published": "2026-11-27T21:27:52.000Z"
+  },
+  {
+   "id": "9f591589b67a",
+   "title": "Canadian women’s soccer team secures Olympic, World Cup berths after defeating Panama",
+   "summary": "The Canadian women’s soccer team secured World Cup and Olympic berths after a 4-0 win over Panama in the quarterfinals of CONCACAF W Championship on Saturday in Mansfield, Texas.",
+   "url": "https://www.cbc.ca/sports/soccer/concacaf-women-canada-panama-quarterfinal-soccer-november-28-9.7438231?cmp=rss",
+   "image": "",
+   "category": "sports",
+   "source": "CBC Sports",
+   "sourceId": "cbc-sports",
+   "sourceUrl": "https://www.cbc.ca/sports",
+   "published": "2026-11-28T19:57:02.000Z"
+  },
+  {
+   "id": "eb3e553f17ad",
+   "title": "3 teens arrested during proactive police patrol for home invasions",
+   "summary": "Toronto police have arrested three teens after spotting them in a stolen vehicle early Thursday morning. The arrests happened during a proactive home invasion patrol. Officers also recovered four loaded handguns at the scene. These arrests and enhanced…",
+   "url": "https://www.cbc.ca/player/play/9.7440356?cmp=rss",
+   "image": "",
+   "category": "toronto",
+   "source": "CBC Toronto",
+   "sourceId": "cbc-toronto",
+   "sourceUrl": "https://www.cbc.ca/news/canada/toronto",
+   "published": "2026-11-28T16:18:22.000Z"
   },
   {
    "id": "2e017ba59158",
@@ -202,76 +382,76 @@
    "published": "2026-11-27T20:00:00.000Z"
   },
   {
-   "id": "5abf37a211b8",
-   "title": "Parliamentary Secretary Claude Guay highlights Canada’s first-ever federal forest sector strategy in Quebec",
-   "summary": "To support the sector’s long-term growth and prosperity, the federal government is taking bold action under Canada’s first-ever federal Forest Sector Strategy. Today, Claude Guay, Parliamentary Secretary to the Minister of Energy and Natural Resources…",
-   "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-claude-guay-highlights-canadas-first-ever-federal-forest-sector-strategy-in-quebec.html",
+   "id": "2dae3c128af1",
+   "title": "Joint statement by the Ministers of Foreign Affairs on the need to hold elections in Palestine",
+   "summary": "Foreign Affairs Ministers from Australia, Belgium, Canada, France, Luxembourg, Norway, Poland and the United Kingdom issued the following joint statement:",
+   "url": "https://www.canada.ca/en/global-affairs/news/2026/11/joint-statement-by-the-ministers-of-foreign-affairs-on-the-need-to-hold-elections-in-palestine.html",
    "image": "",
    "category": "canada",
    "source": "Government of Canada",
    "sourceId": "canada-news",
    "sourceUrl": "https://www.canada.ca/en/news.html",
-   "published": "2026-11-27T20:30:27.000Z"
+   "published": "2026-11-28T18:31:45.000Z"
   },
   {
-   "id": "c9b2f38108f9",
-   "title": "Zelenskyy criticizes Trump for cozying up to Putin as EU kicks Ukraine funding down the road",
-   "summary": "Ukrainian President Volodymyr Zelenskyy criticized Donald Trump for cozying up to Russian President Vladimir Putin, delaying delivery of promised Patriot missiles and not paying enough attention to the Ukraine war in an interview with the BBC that aired just…",
-   "url": "https://www.cbc.ca/news/world/zelensky-eu-ukraine-funding-9.7438377?cmp=rss",
+   "id": "170324ff66f3",
+   "title": "World Aquatics moving 2 World Cup events out of Canada over stance on Russia, Belarus in international sports",
+   "summary": "The world governing body for aquatic sports has decided to move a pair of events out of Canada due to the federal government's stance that Russian and Belarusian athletes can't enter the country unless they compete as neutral athletes.",
+   "url": "https://www.cbc.ca/sports/olympics/summer/aquatics/world-cup-aquatics-diving-artistic-swimming-montreal-9.7438213?cmp=rss",
    "image": "",
    "category": "world",
    "source": "CBC News",
    "sourceId": "cbc-world",
    "sourceUrl": "https://www.cbc.ca/news/world",
-   "published": "2026-11-27T17:41:21.000Z"
+   "published": "2026-11-28T15:17:12.000Z"
   },
   {
-   "id": "a480a25af5fb",
-   "title": "A seasonal highway closure may be holding back tourism in Alberta’s Foothills",
-   "summary": "A section of Highway 40 is set to close for the winter on Dec. 1, leading some businesses in Alberta's Foothills to suggest keeping the roadway open year-round. But questions remain about the cost of winter maintenance and the potential impact on wildlife.",
-   "url": "https://www.cbc.ca/news/canada/calgary/sidhu-highway-40-seasonal-closure-impacts-winter-tourism-9.7436355?cmp=rss",
+   "id": "86075b7f8730",
+   "title": "Trump has outsized influence in stock markets, but investors grow wary",
+   "summary": "Stock markets wrapped up a head-spinning week of trading on a positive note Friday, with tech stocks rallying after taking a beating earlier on.",
+   "url": "https://www.cbc.ca/news/business/armstrong-trump-markets-nvidia-9.7439269?cmp=rss",
    "image": "",
    "category": "business",
    "source": "CBC News",
    "sourceId": "cbc-business",
    "sourceUrl": "https://www.cbc.ca/news/business",
-   "published": "2026-11-27T17:33:39.000Z"
+   "published": "2026-11-28T09:00:00.000Z"
   },
   {
-   "id": "e1586eed49cc",
-   "title": "2,000 wild species live in our homes with us, study finds",
-   "summary": "You probably have way more housemates than you think, and most of them have at least six legs, a new study suggests. If you find them, here's why scientists say you shouldn't take them outside.",
-   "url": "https://www.cbc.ca/news/science/citizen-science-never-home-alone-9.7437551?cmp=rss",
+   "id": "e02028de8528",
+   "title": "New study says Earth’s frozen water system is at a breaking point",
+   "summary": "University of Saskatchewan professor John Pomeroy is among 31 experts involved in a new study, published in Science, that says humanity has already exceeded the safe operating space for Earth’s cryosphere, the planet's frozen water system that includes…",
+   "url": "https://www.cbc.ca/news/canada/saskatchewan/earth-frozen-water-system-breaking-point-9.7436890?cmp=rss",
    "image": "",
    "category": "technology",
    "source": "CBC News",
    "sourceId": "cbc-technology",
    "sourceUrl": "https://www.cbc.ca/news/science",
-   "published": "2026-11-27T09:00:00.000Z"
+   "published": "2026-11-27T11:00:00.000Z"
   },
   {
-   "id": "67c12cd3721b",
-   "title": "Canadian freestyle skier Megan Oldham opens World Cup season with big air silver",
-   "summary": "Canada's Megan Oldham opened the freeski World Cup season with a silver in women's big air competition Friday in Innsbruck, Austria.",
-   "url": "https://www.cbc.ca/sports/olympics/winter/freestyle-skiing/megan-oldham-silver-medal-big-air-world-cup-innsbruck-9.7439377?cmp=rss",
+   "id": "01ee7a6420c1",
+   "title": "Shiffrin finishes giant slalom 2nd in her return to Killington 2 years after painful crash",
+   "summary": "Mikaela Shiffrin finished a giant slalom at Killington in second place on Saturday as victory eluded the American skiing star in her return to the slope where she endured a painful crash two years ago.",
+   "url": "https://www.cbc.ca/sports/olympics/winter/alpine-skiing/alpine-skiing-women-world-cup-killington-november-28-9.7438181?cmp=rss",
    "image": "",
    "category": "sports",
    "source": "CBC Sports",
    "sourceId": "cbc-sports",
    "sourceUrl": "https://www.cbc.ca/sports",
-   "published": "2026-11-27T20:27:01.000Z"
+   "published": "2026-11-28T19:28:47.000Z"
   },
   {
-   "id": "bf12a21b94e8",
-   "title": "Jury in Jamal Francique inquest deliberating recommendations",
-   "summary": "The coroner's jury in the inquest into the shooting death of Jamal Francique is deliberating recommendations after hearing from multiple witnesses, including police officers who were on the scene and Francique's mother.",
-   "url": "https://www.cbc.ca/news/canada/toronto/jury-francique-inquest-deliberating-9.7438855?cmp=rss",
+   "id": "671c83b3fde9",
+   "title": "Former mayor John Tory says he has no intention of a political comeback",
+   "summary": "Three years after resigning from Toronto's top job, Tory says he no longer has political ambitions.",
+   "url": "https://www.cbc.ca/news/canada/toronto/john-tory-no-political-comeback-9.7440214?cmp=rss",
    "image": "",
    "category": "toronto",
    "source": "CBC Toronto",
    "sourceId": "cbc-toronto",
    "sourceUrl": "https://www.cbc.ca/news/canada/toronto",
-   "published": "2026-11-27T17:06:29.000Z"
+   "published": "2026-11-28T13:52:27.000Z"
   },
   {
    "id": "5b4b99138829",
@@ -286,76 +466,76 @@
    "published": "2026-11-27T19:30:00.000Z"
   },
   {
-   "id": "01210b5fdeb6",
-   "title": "Parliamentary Secretary Pauline Rochefort highlights Canada’s first-ever federal forest sector strategy in Ontario",
-   "summary": "In Canada, the forest sector supports nearly 200,000 jobs, 300 communities and contributed nearly $30 billion to our GDP in 2025 alone.",
-   "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-pauline-rochefort-highlights-canadas-first-ever-federal-forest-sector-strategy-in-ontario.html",
+   "id": "a8e18ff1dbcb",
+   "title": "Danielle Smith warns of party fracture in speech to UCP received by cheers and boos",
+   "summary": "In a speech delivered on the convention floor to a divided audience, Alberta Premier Danielle Smith reiterated calls for her party to unite lest it \"fracture\" and lose the next election to what she characterized as the \"radical\" Opposition NDP.",
+   "url": "https://www.cbc.ca/news/canada/calgary/alberta-premier-danielle-smith-ucp-separation-agm-9.7440390?cmp=rss",
    "image": "",
    "category": "canada",
-   "source": "Government of Canada",
-   "sourceId": "canada-news",
-   "sourceUrl": "https://www.canada.ca/en/news.html",
-   "published": "2026-11-27T19:31:12.000Z"
+   "source": "CBC News",
+   "sourceId": "cbc-canada",
+   "sourceUrl": "https://www.cbc.ca/news/canada",
+   "published": "2026-11-28T18:24:34.000Z"
   },
   {
-   "id": "b83a8b9fcfbd",
-   "title": "War, fuel costs and aid cuts raise famine risk across 16 hotspots, UN agencies warn",
-   "summary": "United Nations' food agencies are warning that hunger is set to deepen across 16 countries over the next six months, as conflict, soaring fuel costs linked to the war in the Middle East and steep aid cuts threaten to push more people into crisis.",
-   "url": "https://www.cbc.ca/news/world/united-nations-food-report-hunger-warning-sudan-yemen-9.7438374?cmp=rss",
+   "id": "f4fd5001746b",
+   "title": "Indian police disperse protest outside Meta offices amid concern the company is censoring political opposition",
+   "summary": "Police in the northern Indian state of Haryana used water cannon to disperse activists from the main opposition Congress party protesting outside Meta's offices over allegations that the company is censoring opposition voices.",
+   "url": "https://www.cbc.ca/news/world/india-modi-meta-protest-9.7440253?cmp=rss",
    "image": "",
    "category": "world",
    "source": "CBC News",
    "sourceId": "cbc-world",
    "sourceUrl": "https://www.cbc.ca/news/world",
-   "published": "2026-11-27T13:01:42.000Z"
+   "published": "2026-11-28T13:56:15.000Z"
   },
   {
-   "id": "08ee557e9f47",
-   "title": "Small businesses worry potential consumer pullback could cut into critical holiday sales",
-   "summary": "The holiday shopping season is a critical money-making time for lots of retailers. But as retail sales point to a dip in consumer spending, small business owners worry a pullback by shoppers could dent their sales.",
-   "url": "https://www.cbc.ca/news/business/small-businesses-holiday-shopping-9.7437827?cmp=rss",
+   "id": "f1dc169cee61",
+   "title": "Canada Post narrows Q3 loss to $451M as parcel and flyer business picks up",
+   "summary": "The third-quarter loss is an improvement of nearly 17 per cent, compared with the $541-million loss in the same period last year. The postal carrier has been struggling as fewer people send letter mail.",
+   "url": "https://www.cbc.ca/news/business/canada-post-results-q3-2026-9.7439127?cmp=rss",
    "image": "",
    "category": "business",
    "source": "CBC News",
    "sourceId": "cbc-business",
    "sourceUrl": "https://www.cbc.ca/news/business",
-   "published": "2026-11-27T09:00:00.000Z"
+   "published": "2026-11-27T19:23:46.000Z"
   },
   {
-   "id": "e725fd6905fd",
-   "title": "Alberta's Nakiska ski hill closure proves bears are still out",
-   "summary": "The Nakiska Ski Resort was temporarily closed after a bear was seen. Experts say many bears in the area are already in their dens, but it’s not unusual for some to stay out looking for food.",
-   "url": "https://www.cbc.ca/player/play/9.7438152?cmp=rss",
+   "id": "e1586eed49cc",
+   "title": "2,000 wild species live in our homes with us, study finds",
+   "summary": "You probably have way more housemates than you think, and most of them have at least six legs, a new study suggests. If you find them, here's why scientists say you shouldn't take them outside.",
+   "url": "https://www.cbc.ca/news/science/citizen-science-never-home-alone-9.7437551?cmp=rss",
    "image": "",
    "category": "technology",
    "source": "CBC News",
    "sourceId": "cbc-technology",
    "sourceUrl": "https://www.cbc.ca/news/science",
-   "published": "2026-11-27T00:15:36.000Z"
+   "published": "2026-11-27T09:00:00.000Z"
   },
   {
-   "id": "6651eb38ad82",
-   "title": "Laura Nolte opens monobob season with 7th World Cup win, beating fellow German Lisa Buckwitz",
-   "summary": "Reigning World Cup monobob overall champion Laura Nolte has picked up from where she left off last season. She won the first World Cup race of this season Friday at home, beating German teammate Lisa Buckwitz in Altenberg.",
-   "url": "https://www.cbc.ca/sports/olympics/winter/bobsleigh/laura-nolte-victory-monobob-world-cup-altenberg-roundup-9.7439171?cmp=rss",
+   "id": "721b5e21add8",
+   "title": "U.S. luge opens World Cup season with pair of doubles medals, Friedrich wins bobsleigh opener",
+   "summary": "U.S. uge opened the World Cup season with two doubles medals on Saturday, with Marcus Mueller and Ansel Haugsjaa winning silver in the men's race and Chevonne Forgan and Sophia Kirkby claiming bronze in the women's race.",
+   "url": "https://www.cbc.ca/sports/olympics/winter/bobsleigh/world-cup-bobsleigh-skeleton-luge-november-28-9.7438164?cmp=rss",
    "image": "",
    "category": "sports",
    "source": "CBC Sports",
    "sourceId": "cbc-sports",
    "sourceUrl": "https://www.cbc.ca/sports",
-   "published": "2026-11-27T19:06:57.000Z"
+   "published": "2026-11-28T17:32:31.000Z"
   },
   {
-   "id": "3da6756a3967",
-   "title": "Senior dead 2 weeks after being hit by car in Scarborough",
-   "summary": "An 83-year-old man has died nearly two weeks after he was struck by a driver in a vehicle in Scarborough, Toronto police say. The 60-year-old female driver remained at the scene after the crash, they said.",
-   "url": "https://www.cbc.ca/news/canada/toronto/scarborough-fatal-pedestrian-crash-9.7438839?cmp=rss",
+   "id": "46c4b54a128b",
+   "title": "50 cabin-style homes could provide 'a pathway out of homelessness' in Durham Region",
+   "summary": "Construction has begun on a cabin community that will provide 50 homes for unhoused people in Durham Region in 2027.",
+   "url": "https://www.cbc.ca/news/canada/toronto/clarington-cabins-bowmanville-9.7439280?cmp=rss",
    "image": "",
    "category": "toronto",
    "source": "CBC Toronto",
    "sourceId": "cbc-toronto",
    "sourceUrl": "https://www.cbc.ca/news/canada/toronto",
-   "published": "2026-11-27T16:46:05.000Z"
+   "published": "2026-11-28T09:00:00.000Z"
   },
   {
    "id": "68da44c7f68c",
@@ -370,100 +550,100 @@
    "published": "2026-11-27T19:00:00.000Z"
   },
   {
-   "id": "a1aa7cf43ba3",
-   "title": "Ottawa flyer business apologizes for its part in spreading 'known romance scam'",
-   "summary": "An eastern Ontario flyer business is apologizing for delivering door hangers it now says are part of a \"known romance scam.\"",
-   "url": "https://www.cbc.ca/news/canada/ottawa/ottawa-romance-scam-flyers-apology-9.7438302?cmp=rss",
+   "id": "e38153a32c39",
+   "title": "Secretary of State McLean and Secretary of State Sahota announcing funding to help protect Ontario seniors from elder abuse",
+   "summary": "",
+   "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/secretary-of-state-mclean-and-secretary-of-state-sahota-announcing-funding-to-help-protect-ontario-seniors-from-elder-abuse.html",
    "image": "",
    "category": "canada",
-   "source": "CBC News",
-   "sourceId": "cbc-canada",
-   "sourceUrl": "https://www.cbc.ca/news/canada",
-   "published": "2026-11-27T19:25:18.000Z"
+   "source": "Government of Canada",
+   "sourceId": "canada-news",
+   "sourceUrl": "https://www.canada.ca/en/news.html",
+   "published": "2026-11-28T17:44:19.000Z"
   },
   {
-   "id": "774a9c83d40e",
-   "title": "Thanksgiving storm on U.S. East Coast knocks out power, disrupts flights",
-   "summary": "A powerful storm disrupted the Thanksgiving holiday along much of the U.S. East Coast on Thursday, knocking out power to nearly one million customers at one point as wind gusts of up to 112 km/h toppled trees and power lines.",
-   "url": "https://www.cbc.ca/news/world/u-s-thanksgiving-storm-power-flight-delays-9.7438358?cmp=rss",
+   "id": "58d60ac6b3d5",
+   "title": "Israeli strike kills 2 staff outside Gaza medical clinic, MSF says",
+   "summary": "Medical charity Médecins Sans Frontières has voiced outrage after an Israeli strike killed two of its staff outside a medical clinic in Gaza ‌late on Friday.",
+   "url": "https://www.cbc.ca/news/world/israeli-strike-killed-two-msf-staff-9.7440201?cmp=rss",
    "image": "",
    "category": "world",
    "source": "CBC News",
    "sourceId": "cbc-world",
    "sourceUrl": "https://www.cbc.ca/news/world",
-   "published": "2026-11-27T09:57:50.000Z"
+   "published": "2026-11-28T13:32:40.000Z"
   },
   {
-   "id": "3ef15ec79be0",
-   "title": "U.S. approves SpaceX plan to deploy 1 million satellites for data centres in space",
-   "summary": "The Federal Communications Commission (FCC) is authorizing Elon Musk's SpaceX to deploy a constellation of one million satellites for data centres in space, the agency said on Wednesday.",
-   "url": "https://www.cbc.ca/news/science/spacex-one-million-data-centres-space-9.7436957?cmp=rss",
+   "id": "a480a25af5fb",
+   "title": "A seasonal highway closure may be holding back tourism in Alberta’s Foothills",
+   "summary": "A section of Highway 40 is set to close for the winter on Dec. 1, leading some businesses in Alberta's Foothills to suggest keeping the roadway open year-round. But questions remain about the cost of winter maintenance and the potential impact on wildlife.",
+   "url": "https://www.cbc.ca/news/canada/calgary/sidhu-highway-40-seasonal-closure-impacts-winter-tourism-9.7436355?cmp=rss",
+   "image": "",
+   "category": "business",
+   "source": "CBC News",
+   "sourceId": "cbc-business",
+   "sourceUrl": "https://www.cbc.ca/news/business",
+   "published": "2026-11-27T17:33:39.000Z"
+  },
+  {
+   "id": "e725fd6905fd",
+   "title": "Alberta's Nakiska ski hill closure proves bears are still out",
+   "summary": "The Nakiska Ski Resort was temporarily closed after a bear was seen. Experts say many bears in the area are already in their dens, but it’s not unusual for some to stay out looking for food.",
+   "url": "https://www.cbc.ca/player/play/9.7438152?cmp=rss",
    "image": "",
    "category": "technology",
    "source": "CBC News",
    "sourceId": "cbc-technology",
    "sourceUrl": "https://www.cbc.ca/news/science",
-   "published": "2026-11-26T15:31:12.000Z"
+   "published": "2026-11-27T00:15:36.000Z"
   },
   {
-   "id": "26db72557ed2",
-   "title": "Canadian star Alphonso Davies resumes training with Bayern Munich after hamstring injury",
-   "summary": "Canadian soccer star Alphonso Davies returned to team training with Bayern Munich on Friday, two weeks after suffering a hamstring injury.",
-   "url": "https://www.cbc.ca/sports/soccer/alphonso-davies-return-hamstring-injury-bayern-munich-9.7438884?cmp=rss",
-   "image": "",
-   "category": "sports",
-   "source": "CBC Sports",
-   "sourceId": "cbc-sports",
-   "sourceUrl": "https://www.cbc.ca/sports",
-   "published": "2026-11-27T17:08:46.000Z"
-  },
-  {
-   "id": "c8007b10f87f",
-   "title": "Water service back in downtown Mississauga following repairs to water main break",
-   "summary": "A water main break in downtown Mississauga that shut down city hall, the Living Arts Centre and Hazel McCallion Central Library on Friday has been repaired, Peel Region officials said early Friday afternoon.",
-   "url": "https://www.cbc.ca/news/canada/toronto/watermain-break-mississauga-city-hall-closures-9.7438641?cmp=rss",
+   "id": "3208aa3690a3",
+   "title": "How Brampton businesses are coping with the delayed Hurontario LRT",
+   "summary": "The Hurontario LRT is two years overdue. While most of the line is in Mississauga, three stops run through Brampton. And early assessment work is underway for a downtown extension. CBC’s Nav Nanwa checks in on how local businesses are coping with the…",
+   "url": "https://www.cbc.ca/player/play/9.7439870?cmp=rss",
    "image": "",
    "category": "toronto",
    "source": "CBC Toronto",
    "sourceId": "cbc-toronto",
    "sourceUrl": "https://www.cbc.ca/news/canada/toronto",
-   "published": "2026-11-27T15:45:16.000Z"
+   "published": "2026-11-28T09:00:00.000Z"
   },
   {
-   "id": "0902d179a6a5",
-   "title": "Government reveals contractor shortlist for 24 Sussex overhaul",
-   "summary": "The federal government has made a shortlist of seven contractors it is considering to renovate 24 Sussex Drive into a habitable residence once again.",
-   "url": "https://www.cbc.ca/news/politics/contractor-shortlist-24-sussex-renovation-9.7439108?cmp=rss",
+   "id": "4be2428c5fce",
+   "title": "Montréal Carabins repeat as Vanier Cup champions with thrilling win over Western Mustangs",
+   "summary": "",
+   "url": "https://www.cbc.ca/sports/football/livestory/vanier-cup-2026-western-mustangs-montreal-carabins-9.7435705?cmp=rss",
    "image": "",
    "category": "canada",
    "source": "CBC News",
    "sourceId": "cbc-canada",
    "sourceUrl": "https://www.cbc.ca/news/canada",
-   "published": "2026-11-27T18:57:58.000Z"
+   "published": "2026-11-28T16:01:14.000Z"
   },
   {
-   "id": "b9765ca0c98c",
-   "title": "Ontario attorney general urges Ottawa to strengthen self-defence rules around home invasions",
-   "summary": "Ontario's attorney general and solicitor general have penned a letter to the federal government calling for clarified rules and stronger protections for home owners who protect themselves against home invasions. The letter comes amid an multiple violent home…",
-   "url": "https://www.cbc.ca/news/canada/toronto/attorney-general-self-defence-home-invasion-9.7438545?cmp=rss",
+   "id": "157cea2f8078",
+   "title": "Coroner's jury deems Jamal Francique's death a homicide, makes 21 recommendations",
+   "summary": "A coroner's jury has deemed the death of Jamal Francique after an attempt to arrest him a homicide as it made more than 20 recommendations, most of them aimed at Peel regional police.",
+   "url": "https://www.cbc.ca/news/canada/toronto/jamal-francique-inquest-homicide-9.7439961?cmp=rss",
    "image": "",
    "category": "toronto",
    "source": "CBC Toronto",
    "sourceId": "cbc-toronto",
    "sourceUrl": "https://www.cbc.ca/news/canada/toronto",
-   "published": "2026-11-27T15:34:23.000Z"
+   "published": "2026-11-28T00:17:06.000Z"
   },
   {
-   "id": "934424a23dee",
-   "title": "Religious health-care facilities can continue to ban MAID on site, B.C. Supreme Court rules",
-   "summary": "The B.C. Supreme Court has upheld the exemption that allows religious health-care facilities to prohibit medical assistance in dying. The decision means facilities such as Vancouver’s St. Paul’s Hospital can continue to require patients that want MAID to…",
-   "url": "https://www.cbc.ca/news/canada/british-columbia/court-dismisses-challenge-to-maid-ban-in-religious-health-care-facilities-9.7438902?cmp=rss",
+   "id": "13b4a9bb53ef",
+   "title": "14 B.C. premiers have now signed this one-of-a-kind $1 bill since 1971",
+   "summary": "Every time Earl Brown has met a B.C. premier, he's had them sign the same one-dollar bill. It was first signed by W.A.C. Bennett in 1971, and this week, he added Lorne Doerkson's signature to his collection.",
+   "url": "https://www.cbc.ca/news/canada/british-columbia/lorne-doerkson-bc-premiers-buck-signature-9.7434884?cmp=rss",
    "image": "",
    "category": "canada",
    "source": "CBC News",
    "sourceId": "cbc-canada",
    "sourceUrl": "https://www.cbc.ca/news/canada",
-   "published": "2026-11-27T18:57:56.000Z"
+   "published": "2026-11-28T14:00:00.000Z"
   },
   {
    "id": "d3d8d4fd58c1",
@@ -478,16 +658,16 @@
    "published": "2026-11-26T23:00:38.000Z"
   },
   {
-   "id": "5da1d14e1180",
-   "title": "CRTC orders Bell, Rogers, Telus to stop charging prohibited wireless fees by Dec. 27",
-   "summary": "Canada's telecommunications regulator says Bell, Rogers and Telus have charged consumers fees that are prohibited under the Telecommunications Act, and has ordered them to stop by Dec. 27.",
-   "url": "https://www.cbc.ca/news/business/bell-rogers-telus-fees-9.7438448?cmp=rss",
+   "id": "02708f65f60e",
+   "title": "Government of Canada announces seven teams shortlisted to modernize 24 Sussex Drive",
+   "summary": "A new chapter for 24 Sussex Drive is taking shape as the Government of Canada moves forward with plans to transform and modernize the official residence of Canada’s prime minister.",
+   "url": "https://www.canada.ca/en/public-services-procurement/news/2026/11/government-of-canada-announces-seven-teams-shortlisted-to-modernize-24-sussex-drive.html",
    "image": "",
    "category": "canada",
-   "source": "CBC News",
-   "sourceId": "cbc-canada",
-   "sourceUrl": "https://www.cbc.ca/news/canada",
-   "published": "2026-11-27T15:21:35.000Z"
+   "source": "Government of Canada",
+   "sourceId": "canada-news",
+   "sourceUrl": "https://www.canada.ca/en/news.html",
+   "published": "2026-11-27T22:03:22.000Z"
   },
   {
    "id": "5f1536c72139",
@@ -512,18 +692,6 @@
    "sourceId": "city-toronto",
    "sourceUrl": "https://www.toronto.ca/news/",
    "published": "2026-11-26T15:40:09.000Z"
-  },
-  {
-   "id": "b461be3f08ff",
-   "title": "Preventing frozen pipes during winter’s extreme cold snaps",
-   "summary": "Media Advisory November 25, 2026 This year’s El Niño is expected to bring a milder winter overall, but Toronto residents may still face sudden cold snaps and Polar Vortex events which can leave Toronto homes vulnerable to frozen pipes. The City of Toronto is…",
-   "url": "https://www.toronto.ca/news/preventing-frozen-pipes-during-winters-extreme-cold-snaps/",
-   "image": "",
-   "category": "toronto",
-   "source": "City of Toronto",
-   "sourceId": "city-toronto",
-   "sourceUrl": "https://www.toronto.ca/news/",
-   "published": "2026-11-25T17:33:41.000Z"
   }
  ]
 }

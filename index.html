@@ -8,8 +8,9 @@
   <meta name="theme-color" content="#111111">
   <meta name="color-scheme" content="dark light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <!-- Only our own code runs here. connect-src lists every API the browser talks to directly. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://api.open-meteo.com https://air-quality-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <!-- Only our own code runs here. connect-src lists every API the browser talks to directly;
+       frame-src allows the welcome video player and nothing else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://api.open-meteo.com https://air-quality-api.open-meteo.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 
   <meta property="og:title" content="6Wire Live">
   <meta property="og:description" content="Toronto news, weather, markets and transit — live. Your city. Connected.">
@@ -183,6 +184,18 @@
       </p>
     </form>
   </dialog>
+
+  <!-- Welcome video. The player is added by assets/js/modules/intro.js only when it will play. -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+    <div class="intro__bar">
+      <h2 class="intro__title" id="intro-title">Welcome to 6Wire Live</h2>
+      <div class="intro__actions">
+        <button class="intro__btn" type="button" id="intro-sound" aria-pressed="false">Turn sound on</button>
+        <button class="intro__btn intro__btn--primary" type="button" id="intro-skip">Skip</button>
+      </div>
+    </div>
+    <div class="intro__frame" id="intro-frame"></div>
+  </div>
 
   <noscript>
     <p class="noscript">6Wire Live needs JavaScript to show live news, weather, markets and transit. Visit <a href="https://www.6wire.ca">6wire.ca</a> for the latest stories.</p>

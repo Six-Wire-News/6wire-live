@@ -10,6 +10,7 @@
  *   ?demo=1         clearly-labelled sample data (no network data requests)
  *   ?rotate=20      seconds per story
  *   ?clock=24       24-hour clock (or 12)
+ *   ?intro=0        skip the welcome video (?intro=1 forces it to play)
  */
 import { CONFIG } from '../../../config.js';
 
@@ -72,6 +73,7 @@ const cityKey = (params.get('city') || CONFIG.defaultCity).toLowerCase();
 export const session = Object.freeze({
   kiosk: flag('kiosk') === true,
   demo: flag('demo') === true,
+  intro: flag('intro'),   // undefined = default behaviour
   cityId: CONFIG.cities[cityKey] ? cityKey : CONFIG.defaultCity,
   city: CONFIG.cities[cityKey] || CONFIG.cities[CONFIG.defaultCity],
   overridden: Object.keys(urlOverrides()),

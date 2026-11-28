@@ -1,4 +1,7 @@
-/** Rotating top-stories presentation. Reads data/news.json (built by the collector). */
+/**
+ * Rotating top-stories presentation. Reads data/news.json (built by the collector).
+ * Only stories from CONFIG.news.mainSources are rotated here; all sources go to the ticker.
+ */
 import { CONFIG } from '../../../config.js';
 import { bus, createModule, loadData } from '../core/data.js';
 import { h, hostOf, ICONS, safeHref } from '../core/dom.js';
@@ -7,6 +10,7 @@ import { relativeTime } from '../core/time.js';
 import { qrSvg } from '../lib/qr.js';
 
 const cfg = CONFIG.news;
+const mainSources = new Set(cfg.mainSources || []);
 const labels = Object.fromEntries(cfg.categories.map((c) => [c.id, c.label]));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -179,8 +183,13 @@ export function startNews() {
     staleMs: cfg.staleMinutes * 60_000,
     load: () => loadData('news.json'),
     render(data) {
-      all = (data.items || []).filter((i) => i && i.title && i.id);
-      bus.emit('news', all);
+      const everything = (data.items || []).filter((i) => i && i.title && i.id);
+      bus.emit('news', everything);   // the ticker carries every source
+      // The main screen shows only the configured sources, newest first. If they
+      // have nothing (or in demo mode), fall back to everything rather than go blank.
+      const main = everything.filter((i) => mainSources.has(i.sourceId))
+        .sort((a, b) => String(b.published).localeCompare(String(a.published)));
+      all = main.length ? main : everything;
       applyItems();
     },
     renderUnavailable(message) { if (!current) showEmpty('Top stories are unavailable.', message); },

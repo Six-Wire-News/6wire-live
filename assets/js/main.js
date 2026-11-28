@@ -7,6 +7,7 @@ import { CONFIG } from '../../config.js';
 import { ICONS } from './core/dom.js';
 import { onOptionsChange, options, session } from './core/options.js';
 import { startClock } from './modules/clock.js';
+import { startIntro } from './modules/intro.js';
 import { startMarkets } from './modules/markets.js';
 import { startNews } from './modules/news.js';
 import { startOptionalModules } from './modules/registry.js';
@@ -75,13 +76,14 @@ guard('weather', startWeather);
 guard('weather alerts', startWeatherAlerts);
 guard('markets', startMarkets);
 guard('transit', startTransit);
+const intro = guard('intro', startIntro);
 startOptionalModules().catch((error) => console.error('[6Wire] optional modules', error));
 
 /* ------------------------------- keyboard ------------------------------- */
 
 document.addEventListener('keydown', (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
-  if (settings?.isOpen()) return;
+  if (settings?.isOpen() || intro?.isOpen()) return;   // the welcome video handles its own keys
   const target = event.target;
   if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
   const onButton = target instanceof HTMLElement && /^(BUTTON|A)$/.test(target.tagName);

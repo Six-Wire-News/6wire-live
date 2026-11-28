@@ -90,13 +90,15 @@ async function collectNews() {
 
   const results = await Promise.all(cfg.feeds.map(async (feed) => {
     const status = { id: feed.id, name: feed.name, homepage: feed.homepage, ok: false, count: 0, fetchedAt: null, error: null };
+    // A feed may keep its stories longer than the default (see maxAgeHours in config.js).
+    const feedCutoff = feed.maxAgeHours ? NOW - feed.maxAgeHours * 3600_000 : cutoff;
     try {
       const entries = parseFeed(await get(feed.url));
       const items = [];
       for (const entry of entries) {
         if (!entry.title || !entry.url || !entry.published) continue;
         const time = Date.parse(entry.published);
-        if (time < cutoff || time > NOW + 3600_000) continue;
+        if (time < feedCutoff || time > NOW + 3600_000) continue;
         if (feed.requireSyndicationFlag && !/syndication allowed/i.test(entry.rights)) continue;
         let category = feed.category;
         for (const c of entry.categories) {
@@ -125,7 +127,7 @@ async function collectNews() {
     } catch (error) {
       status.error = scrub(error.message);
       // Carry forward this feed's last good stories.
-      const old = (previous?.items || []).filter((i) => i.sourceId === feed.id && Date.parse(i.published) >= cutoff);
+      const old = (previous?.items || []).filter((i) => i.sourceId === feed.id && Date.parse(i.published) >= feedCutoff);
       status.fetchedAt = previous?.sources?.find((s) => s.id === feed.id)?.fetchedAt ?? null;
       log(`news: ${feed.id} failed (${status.error}); kept ${old.length} earlier stories`);
       return { status, items: old };
@@ -145,12 +147,14 @@ async function collectNews() {
     }
   }
 
-  // Order for broadcast: cycle through the categories so the rotation stays
-  // varied; within a category our own reporting leads, then newest first.
+  // Stories from the main-screen sources always make the file, newest first.
+  // The rest fill the remaining space, cycling through the categories so the
+  // ticker (and the fallback rotation) stays varied.
+  const mainSources = new Set(cfg.mainSources || []);
+  const ordered = all.filter((i) => mainSources.has(i.sourceId)).sort((a, b) => b.published.localeCompare(a.published));
   const buckets = cfg.categories.map((c) => all
-    .filter((i) => i.category === c.id)
+    .filter((i) => i.category === c.id && !mainSources.has(i.sourceId))
     .sort((a, b) => (b.priority - a.priority) || b.published.localeCompare(a.published)));
-  const ordered = [];
   while (ordered.length < cfg.maxItems && buckets.some((b) => b.length)) {
     for (const bucket of buckets) {
       if (bucket.length && ordered.length < cfg.maxItems) ordered.push(bucket.shift());
