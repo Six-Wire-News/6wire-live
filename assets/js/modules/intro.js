@@ -1,6 +1,7 @@
 /**
- * Welcome video: a full-screen YouTube player shown once per browser session
- * when the page opens, then removed so the dashboard takes over.
+ * Welcome video: a YouTube player shown once per browser session when the page
+ * opens. It covers only the story area, so the clock, weather, markets, transit
+ * and ticker stay visible, and it is removed when it ends so stories take over.
  *
  *  - Uses the privacy-enhanced youtube-nocookie.com player. The frame is only
  *    created when the video will actually play, so nothing is requested from
@@ -35,7 +36,6 @@ export function startIntro() {
   const holder = document.getElementById('intro-frame');
   const skipBtn = document.getElementById('intro-skip');
   const soundBtn = document.getElementById('intro-sound');
-  const previousFocus = document.activeElement;
   let muted = true;
   let duration = 0;
   let handshake = null;
@@ -63,8 +63,9 @@ export function startIntro() {
     removeEventListener('message', onMessage);
     document.removeEventListener('keydown', onKey, true);
     root.hidden = true;
+    const hadFocus = root.contains(document.activeElement);
     frame.remove();                                        // stops playback and all YouTube activity
-    if (previousFocus instanceof HTMLElement && previousFocus !== document.body) previousFocus.focus();
+    if (hadFocus) document.getElementById('news')?.focus();
   }
 
   function onMessage(event) {
@@ -83,9 +84,7 @@ export function startIntro() {
   }
 
   function onKey(event) {
-    if (event.key === 'Escape') { event.preventDefault(); close(); return; }
-    // Keep keyboard focus inside the overlay while it is open.
-    if (event.key === 'Tab' && !root.contains(document.activeElement)) { event.preventDefault(); skipBtn.focus(); }
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); }
   }
 
   function syncSound() {
@@ -114,7 +113,6 @@ export function startIntro() {
   holder.replaceChildren(frame);
   root.hidden = false;
   syncSound();
-  skipBtn.focus();
   try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* storage blocked */ }
   safety = setTimeout(close, Math.max(10, Number(cfg.maxSeconds) || 180) * 1000);
 

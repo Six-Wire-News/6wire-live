@@ -82,6 +82,19 @@
             <button class="icon-btn icon-btn--sm" id="news-next-btn" type="button" aria-label="Next story" title="Next story (→)"></button>
           </div>
         </div>
+
+        <!-- Welcome video: covers the story area only. The player is added by
+             assets/js/modules/intro.js when it will play. -->
+        <div class="intro" id="intro" role="region" aria-labelledby="intro-title" hidden>
+          <div class="intro__bar">
+            <h3 class="intro__title" id="intro-title">Welcome to 6Wire Live</h3>
+            <div class="intro__actions">
+              <button class="intro__btn" type="button" id="intro-sound" aria-pressed="false">Turn sound on</button>
+              <button class="intro__btn intro__btn--primary" type="button" id="intro-skip">Skip</button>
+            </div>
+          </div>
+          <div class="intro__frame" id="intro-frame"></div>
+        </div>
       </section>
 
       <section class="panel markets" id="markets" aria-labelledby="markets-title" data-state="loading">
@@ -184,18 +197,6 @@
       </p>
     </form>
   </dialog>
-
-  <!-- Welcome video. The player is added by assets/js/modules/intro.js only when it will play. -->
-  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
-    <div class="intro__bar">
-      <h2 class="intro__title" id="intro-title">Welcome to 6Wire Live</h2>
-      <div class="intro__actions">
-        <button class="intro__btn" type="button" id="intro-sound" aria-pressed="false">Turn sound on</button>
-        <button class="intro__btn intro__btn--primary" type="button" id="intro-skip">Skip</button>
-      </div>
-    </div>
-    <div class="intro__frame" id="intro-frame"></div>
-  </div>
 
   <noscript>
     <p class="noscript">6Wire Live needs JavaScript to show live news, weather, markets and transit. Visit <a href="https://www.6wire.ca">6wire.ca</a> for the latest stories.</p>

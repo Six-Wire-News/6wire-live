@@ -299,7 +299,9 @@ main screen falls back to the other feeds instead of going blank. Set
 `mainSources: []` to rotate stories from every feed.
 
 **Welcome video.** When the page opens, the YouTube video set in `intro` in
-`config.js` plays full-screen once per browser session, then closes itself.
+`config.js` plays in the story area (the large top-left panel) once per browser session,
+then closes itself so the stories take over. The rest of the dashboard stays
+visible while it plays.
 Browsers do not let a page start a video with sound, so it starts muted with a
 "Turn sound on" button; Skip or Escape closes it. It is not shown in demo mode,
 offline, or when the viewer has asked for reduced motion.

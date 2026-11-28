@@ -76,14 +76,14 @@ guard('weather', startWeather);
 guard('weather alerts', startWeatherAlerts);
 guard('markets', startMarkets);
 guard('transit', startTransit);
-const intro = guard('intro', startIntro);
+guard('intro', startIntro);
 startOptionalModules().catch((error) => console.error('[6Wire] optional modules', error));
 
 /* ------------------------------- keyboard ------------------------------- */
 
 document.addEventListener('keydown', (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
-  if (settings?.isOpen() || intro?.isOpen()) return;   // the welcome video handles its own keys
+  if (settings?.isOpen()) return;
   const target = event.target;
   if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
   const onButton = target instanceof HTMLElement && /^(BUTTON|A)$/.test(target.tagName);
