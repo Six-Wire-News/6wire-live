@@ -277,8 +277,13 @@ export const CONFIG = {
   intro: {
     enabled: true,
     youtubeId: 'tO0NnQi7yqQ',
+    // A YouTube playlist ID (starts with "PL"). When set it replaces the single
+    // video above: the playlist plays top to bottom, then stories take over.
+    // Add or remove videos on YouTube and the dashboard follows; no deploy needed.
+    playlistId: 'PLdY9aH13L4VU',
+    playlistMaxVideos: 0,   // 0 = the whole playlist; 1 = only the first video, and so on
     title: 'Welcome to 6wire news',
-    maxSeconds: 180,        // safety net: close even if the player never reports the end
+    maxSeconds: 180,        // safety net per video: close even if the player never reports the end
   },
 
   modules: {

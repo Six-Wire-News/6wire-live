@@ -41,7 +41,6 @@ function asOf(quote) {
 export function startMarkets() {
   const root = document.getElementById('markets');
   const grid = document.getElementById('markets-grid');
-  const foot = document.getElementById('markets-foot');
 
   function tile(instrument, quote) {
     const state = sessionState(instrument, quote);
@@ -82,10 +81,8 @@ export function startMarkets() {
       grid.replaceChildren(...cfg.instruments.map((i) => tile(i, quotes.get(i.id))));
 
       const sources = [...new Set((data.quotes || []).filter((q) => q.status === 'ok').map((q) => q.source))];
-      foot.title = data.disclaimer || cfg.disclaimer;
-      foot.replaceChildren(
-        h('span', {}, 'Delayed · not for trading'),
-        h('span', {}, sources.length ? sources.join(', ') : 'No market data source configured'));
+      // No visible footer line; the note and sources stay available on hover.
+      root.title = [data.disclaimer || cfg.disclaimer, sources.length && `Sources: ${sources.join(', ')}`].filter(Boolean).join(' ');
     },
     renderUnavailable(message) {
       grid.removeAttribute('role');

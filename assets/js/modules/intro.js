@@ -17,8 +17,12 @@ const ORIGIN = 'https://www.youtube-nocookie.com';
 const SEEN_KEY = '6wire:intro-seen';
 const cfg = CONFIG.intro || {};
 
+// A playlist, when set, takes the place of the single video.
+const playlistId = /^[\w-]{12,64}$/.test(cfg.playlistId || '') ? cfg.playlistId : '';
+const videoId = /^[\w-]{6,20}$/.test(cfg.youtubeId || '') ? cfg.youtubeId : '';
+
 function shouldPlay() {
-  if (!cfg.enabled || !/^[\w-]{6,20}$/.test(cfg.youtubeId || '')) return false;
+  if (!cfg.enabled || (!playlistId && !videoId)) return false;
   if (session.intro === false) return false;
   if (session.intro === true) return true;                 // ?intro=1 always plays
   if (session.demo || !navigator.onLine) return false;
@@ -40,12 +44,22 @@ export function startIntro() {
   let duration = 0;
   let handshake = null;
   let safety = null;
+  let stall = null;
+  // Playlist progress: which video is playing, how many have finished, and
+  // whether the end of the current one has already been counted.
+  let list = [];
+  let index = -1;
+  let played = 0;
+  let endedIndex = null;
+  const limit = Math.max(0, Math.floor(Number(cfg.playlistMaxVideos) || 0));   // 0 = whole playlist
+  const maxMs = Math.max(10, Number(cfg.maxSeconds) || 180) * 1000;
 
   const query = new URLSearchParams({
     autoplay: '1', mute: '1', playsinline: '1', rel: '0', enablejsapi: '1', origin: location.origin,
   });
+  if (playlistId) query.set('list', playlistId);
   const frame = document.createElement('iframe');
-  frame.src = `${ORIGIN}/embed/${cfg.youtubeId}?${query}`;
+  frame.src = `${ORIGIN}/embed/${playlistId ? 'videoseries' : videoId}?${query}`;
   frame.title = cfg.title || 'Welcome video';
   frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -60,6 +74,7 @@ export function startIntro() {
     state.open = false;
     clearInterval(handshake);
     clearTimeout(safety);
+    clearTimeout(stall);
     removeEventListener('message', onMessage);
     document.removeEventListener('keydown', onKey, true);
     root.hidden = true;
@@ -79,8 +94,34 @@ export function startIntro() {
     // the "ended" state, or the playhead reaching the reported duration.
     if (data.info?.duration > 0) duration = data.info.duration;
     const atEnd = duration > 0 && data.info?.currentTime >= duration - 0.6;
-    if (playerState === 0 || atEnd) { close(); return; }   // 0 = ended
+    if (Array.isArray(data.info?.playlist)) list = data.info.playlist;
+    if (Number.isInteger(data.info?.playlistIndex)) index = data.info.playlistIndex;
+
+    if (playlistId && endedIndex !== null) {
+      // Between videos: carry on once the next one is under way.
+      const moved = index !== endedIndex || (data.info?.currentTime < 3 && playerState === 1);
+      if (!moved) return;
+      endedIndex = null;
+      clearTimeout(stall);
+      armSafety();
+    }
+    if (playerState === 0 || atEnd) {                      // 0 = ended
+      if (!playlistId) { close(); return; }
+      played += 1;
+      const last = list.length > 0 && index >= list.length - 1;
+      if (last || (limit > 0 && played >= limit)) { close(); return; }
+      endedIndex = index;
+      duration = 0;
+      stall = setTimeout(close, 10_000);                   // the next video never started
+      return;
+    }
     if (typeof data.info?.muted === 'boolean') { muted = data.info.muted; syncSound(); }
+  }
+
+  /** Safety net, restarted for each video: close even if the end is never reported. */
+  function armSafety() {
+    clearTimeout(safety);
+    safety = setTimeout(close, maxMs);
   }
 
   function onKey(event) {
@@ -114,7 +155,7 @@ export function startIntro() {
   root.hidden = false;
   syncSound();
   try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* storage blocked */ }
-  safety = setTimeout(close, Math.max(10, Number(cfg.maxSeconds) || 180) * 1000);
+  armSafety();
 
   return api;
 }

@@ -565,3 +565,40 @@ html[data-kiosk='on'] .ticker.is-paused .ticker__track { animation-play-state: p
   .intro__title { font-size: 0.95rem; }
   .intro__bar { padding: 0.6rem 0.9rem; }
 }
+
+/* Phones: a smaller clock so the header stays on one line. */
+@media (max-width: 640px) {
+  .clock { gap: 0.35rem; }
+  .clock__time { font-size: 1.1rem; }
+  .clock__ampm, .clock__tz { font-size: 0.55rem; }
+}
+@media (max-width: 359px) { .live-badge { display: none; } }
+
+/* Phones: stack price over change so neither tile spills past its half. */
+@media (max-width: 640px) {
+  .wx-markets .quote { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; padding: 0.6rem 0.9rem; min-width: 0; }
+  .wx-markets .quote__label { grid-column: 1; }
+  .wx-markets .quote__price { font-size: 1.25rem; }
+  .wx-markets .quote__change { text-align: left; font-size: 0.85rem; }
+}
+
+/* Phones and tablets: the welcome video takes its own 16:9 height instead of
+   stretching over the taller story card, which is hidden while it plays. */
+@media (max-width: 899px), (orientation: portrait) and (max-width: 1199px) {
+  .intro { position: static; order: -1; }
+  .intro__frame { aspect-ratio: 16 / 9; }
+  .news:has(> .intro:not([hidden])) { min-height: 0; height: auto; }
+  .news:has(> .intro:not([hidden])) > :not(.intro) { display: none; }
+  .intro__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .intro__bar { gap: 0.6rem; }
+  .intro__btn { padding: 0.5rem 0.75rem; font-size: 0.85rem; }
+}
+/* Phones: room for a two-digit hour on the one-line header. */
+@media (max-width: 640px) {
+  .masthead { column-gap: 0.5rem; }
+  .masthead__right { gap: 0.5rem; }
+  .clock__time { font-size: 1rem; }
+}
+@media (max-width: 899px), (orientation: portrait) and (max-width: 1199px) {
+  .intro { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+}
