@@ -6,7 +6,7 @@
  *   ?theme=dark     or light
  *   ?city=Toronto   a key from CONFIG.cities
  *   ?ticker=0       hide the headline ticker
- *   ?markets=0      hide the markets strip
+ *   ?markets=0      hide the market ticker tape and figures
  *   ?demo=1         clearly-labelled sample data (no network data requests)
  *   ?rotate=20      seconds per story
  *   ?clock=24       24-hour clock (or 12)

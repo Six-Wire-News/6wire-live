@@ -13,9 +13,10 @@ Hosted on GitHub Pages at **https://live.6wire.ca**.
 - Continuous headline ticker with a pause control
 - Dark and light themes, kiosk mode, 1080p → 4K auto-scaling, mobile layout
 
-No framework, no build step, no backend, no tracking, no ads, no third-party
-scripts. Plain HTML, CSS and ES modules. The one exception is the optional
-welcome video, a YouTube embed described under "Welcome video" below.
+No framework, no build step, no backend, no ads, and no analytics of its own.
+Plain HTML, CSS and ES modules. There are two optional third-party embeds, both
+described below: the welcome video (YouTube) and the market ticker tape
+(TradingView).
 
 ---
 
@@ -121,7 +122,7 @@ run takes about a minute.
 | `?theme=dark`   | `dark` (default) or `light`                                         |
 | `?city=Toronto` | City key from `config.js` (Toronto is the only one defined)         |
 | `?ticker=0`     | Hide the headline ticker                                            |
-| `?markets=0`    | Hide the markets strip                                              |
+| `?markets=0`    | Hide the market ticker tape and the CAD/USD and Bitcoin figures     |
 | `?demo=1`       | Clearly labelled sample data for development and testing            |
 | `?rotate=20`    | Seconds per story (5–120)                                           |
 | `?clock=24`     | 24-hour clock (`12` for a.m./p.m.)                                  |
@@ -156,14 +157,19 @@ are stored — never article bodies. Each panel credits its source on screen.
 | Road closures | City of Toronto road restrictions | Actions | Open Government Licence – Toronto |
 | CAD/USD | [Bank of Canada Valet API](https://www.bankofcanada.ca/valet/docs) | Actions → `data/markets.json` | Bank of Canada terms; daily average rate |
 | Bitcoin | [CoinGecko](https://www.coingecko.com) public API | Actions | Attribution required (shown on the tile) |
-| Indices, gold, WTI | [Twelve Data](https://twelvedata.com) | Actions (needs key) | **Check your plan** — see below |
+| Market ticker tape | [TradingView](https://www.tradingview.com/widget-docs/) ticker tape widget | Browser, framed in `tape.html` | TradingView widget terms; their branding must stay visible |
+| Lake Ontario water temperature | [NOAA GLERL CoastWatch](https://coastwatch.glerl.noaa.gov/) GLSEA surface analysis | Actions → `data/lake.json` | Free to use and redistribute; satellite-derived, one value a day, may lag a day or two |
+| Indices, gold, WTI (optional, not shown by default) | [Twelve Data](https://twelvedata.com) | Actions (needs key) | **Check your plan** — see below |
 
 ### Before you go public — three things to confirm
 
 These are licence questions only the publisher of the site can settle:
 
-1. **Index and commodity quotes.** S&P/TSX, S&P 500, NASDAQ and Dow Jones index
-   values are licensed data. Free API tiers generally permit personal use, not
+1. **Index and commodity quotes.** Indexes and shares are now shown by the
+   TradingView ticker tape, which TradingView supplies under its own terms. The
+   dashboard's own figures are only CAD/USD and Bitcoin. The notes below apply
+   if you add index tiles back to `markets.instruments`. S&P/TSX, S&P 500,
+   NASDAQ and Dow Jones index values are licensed data. Free API tiers generally permit personal use, not
    public redistribution. The Twelve Data adapter is wired up and waiting for a
    key, but **confirm your plan allows public display** before adding one — or
    swap in a provider that does. Until then those tiles honestly read
@@ -288,7 +294,10 @@ published as `"status": "unavailable"`.
   omitted, so an empty list is never mistaken for "all clear".
 
 **Security.** A strict Content-Security-Policy allows only this site's own
-scripts and styles, plus one frame source: the welcome video player. Feed text is always inserted as text, never as HTML, and
+scripts and styles, plus two frame sources: the welcome video player and
+`tape.html`. The TradingView widget needs inline styles and its own frame, so
+it runs inside `tape.html` under a separate, looser policy and never executes
+in the dashboard page itself. Feed text is always inserted as text, never as HTML, and
 only `http(s)` links are made clickable.
 
 **Main screen sources.** The rotating main screen shows only stories from the
@@ -306,12 +315,21 @@ Browsers do not let a page start a video with sound, so it starts muted with a
 "Turn sound on" button; Skip or Escape closes it. It is not shown in demo mode,
 offline, or when the viewer has asked for reduced motion.
 
-This is the one third-party embed on the site. It uses YouTube's
+This is one of two third-party embeds on the site. It uses YouTube's
 privacy-enhanced player (`youtube-nocookie.com`), and the player is only
 created when the video will actually play, so nothing is requested from YouTube
 otherwise. While it plays, YouTube receives the viewer's IP address and may
 store data in the browser, under Google's terms. Set `intro.enabled: false` to
 remove it, or use `?intro=0` on a single screen.
+
+**Market ticker tape.** The strip under the header is TradingView's ticker tape
+widget, with the symbols listed in `markets.tape.symbols` in `config.js`. It
+is loaded only when markets are shown, the browser is online and the page is
+not in demo mode. While it is shown, TradingView receives the viewer's IP
+address and serves its own scripts and data, under TradingView's terms. Turn it
+off with `markets.tape.enabled: false`, the "Show markets" setting, or
+`?markets=0` on a single screen. CAD/USD (Bank of Canada) and Bitcoin
+(CoinGecko) are collected by the workflow and shown in the weather panel.
 
 ---
 
@@ -353,9 +371,10 @@ chromium --kiosk --noerrdialogs --disable-infobars "https://live.6wire.ca/?kiosk
 
 Planned modules are listed in
 [`assets/js/modules/registry.js`](assets/js/modules/registry.js): Toronto
-sports scores, Lake Ontario water temperature, public webcams, electricity
-demand, community events, election results. Air quality is built and enabled
-as a working example ([`air-quality.js`](assets/js/modules/air-quality.js)).
+sports scores, public webcams, electricity demand, community events, election
+results. Air quality ([`air-quality.js`](assets/js/modules/air-quality.js))
+and Lake Ontario water temperature ([`lake.js`](assets/js/modules/lake.js))
+are built and enabled as working examples.
 
 1. Create `assets/js/modules/<name>.js` exporting `start()`.
 2. Call `createModule({ id, root, label, intervalMs, staleMs, load, render })`.

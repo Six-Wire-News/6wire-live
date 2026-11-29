@@ -9,6 +9,7 @@
  *   data/alerts.json   official ECCC weather alerts
  *   data/transit.json  TTC alerts, GO Transit alerts, City of Toronto road restrictions
  *   data/markets.json  delayed market quotes
+ *   data/lake.json     lake surface temperature
  *
  * Every source is isolated: if one fails, the last good data for that source
  * is carried forward (with its original timestamp, so the dashboard can show
@@ -18,7 +19,7 @@
  *   TWELVEDATA_API_KEY   index + commodity quotes
  *   METROLINX_API_KEY    GO Transit service alerts
  *
- * Usage: node scripts/collect.mjs [news] [alerts] [transit] [markets]
+ * Usage: node scripts/collect.mjs [news] [alerts] [transit] [markets] [lake]
  */
 
 import { createHash } from 'node:crypto';
@@ -474,8 +475,34 @@ async function collectMarkets() {
 }
 
 /* ====================================================================== */
+/* Lake water temperature (NOAA GLERL, Great Lakes surface analysis)       */
+/* ====================================================================== */
 
-const TASKS = { news: collectNews, alerts: collectAlerts, transit: collectTransit, markets: collectMarkets };
+async function collectLake() {
+  const cfg = CONFIG.lake;
+  const cities = {};
+  for (const [id, city] of Object.entries(CONFIG.cities)) {
+    if (!city.lake) continue;
+    const { latitude, longitude, name } = city.lake;
+    // ERDDAP grid query: the newest day, at the grid cell nearest the point.
+    const query = `sst[(last)][(${latitude}):1:(${latitude})][(${longitude}):1:(${longitude})]`;
+    const csv = await get(`${cfg.endpoint}?${encodeURIComponent(query)}`, { timeout: 45000 });
+    // Rows: column names, units, then "time,latitude,longitude,sst".
+    const row = csv.trim().split(/\r?\n/)[2]?.split(',') || [];
+    const tempC = Number(row[3]);
+    const asOf = Date.parse(row[0]);
+    // A masked cell (ice, land) comes back as NaN: publish nothing rather than a guess.
+    if (!row[3] || !Number.isFinite(tempC) || !Number.isFinite(asOf) || tempC < -2 || tempC > 35) {
+      throw new Error(`lake: no usable value for ${id}`);
+    }
+    cities[id] = { name, tempC: Math.round(tempC * 10) / 10, asOf: iso(asOf) };
+  }
+  await writeData('lake.json', { generatedAt: iso(), source: cfg.attribution, cities });
+}
+
+/* ====================================================================== */
+
+const TASKS = { news: collectNews, alerts: collectAlerts, transit: collectTransit, markets: collectMarkets, lake: collectLake };
 
 const requested = process.argv.slice(2).filter((a) => TASKS[a]);
 const names = requested.length ? requested : Object.keys(TASKS);

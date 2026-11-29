@@ -36,7 +36,9 @@ export function startWeather() {
   const foot = document.getElementById('weather-foot');
   document.getElementById('weather-title').textContent = `${session.city.name} weather`;
 
-  let extras = []; // stats contributed by optional modules (e.g. air quality)
+  // Stats contributed by optional modules.
+  let lake = [];   // lake water temperature
+  let extras = []; // air quality
 
   function render(data) {
     const c = data.current; const d = data.daily;
@@ -47,11 +49,13 @@ export function startWeather() {
 
     const stats = h('dl', { class: 'wx-stats' },
       stat('Wind', `${direction} ${round(c.wind_speed_10m)}`, 'km/h'),
+      stat('Gusts', `${round(c.wind_gusts_10m)}`, 'km/h'),
+      ...lake.map((e) => stat(e.label, e.value, e.note)),
       stat('Humidity', `${round(c.relative_humidity_2m)}%`),
       stat('Precip. today', pop === null || pop === undefined ? '—' : `${round(pop)}%`),
       stat('Sunrise', wallTime(d.sunrise?.[0], options.clock24h)),
       stat('Sunset', wallTime(d.sunset?.[0], options.clock24h)),
-      ...(extras.length ? extras.map((e) => stat(e.label, e.value, e.note)) : [stat('Gusts', `${round(c.wind_gusts_10m)}`, 'km/h')]));
+      ...extras.map((e) => stat(e.label, e.value, e.note)));
 
     const forecast = h('div', { class: 'wx-forecast', role: 'list', 'aria-label': 'Three-day forecast' },
       [1, 2, 3].filter((i) => d.time?.[i]).map((i) => {
@@ -78,7 +82,8 @@ export function startWeather() {
       forecast);
 
     foot.replaceChildren(
-      h('span', {}, 'Weather data by ', h('a', { href: cfg.attribution.url, target: '_blank', rel: 'noopener noreferrer' }, cfg.attribution.name), ' · CC BY 4.0'),
+      h('span', {}, 'Weather: ', h('a', { href: cfg.attribution.url, target: '_blank', rel: 'noopener noreferrer' }, cfg.attribution.name), ' (CC BY 4.0)'),
+      lake.length ? h('span', {}, 'Lake: NOAA GLERL') : null,
       h('span', {}, 'Alerts: Environment Canada'));
   }
 
@@ -102,6 +107,7 @@ export function startWeather() {
   onOptionsChange(() => module.rerender());
   module.start();
   bus.on('weather-extra', (list) => { extras = list || []; module.rerender(); });
+  bus.on('weather-lake', (list) => { lake = list || []; module.rerender(); });
 }
 
 /* ------------------------- Official weather alerts ------------------------- */

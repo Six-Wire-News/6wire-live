@@ -41,7 +41,7 @@ jobs:
       - name: Restore last published data
         continue-on-error: true
         run: |
-          for f in news alerts transit markets; do
+          for f in news alerts transit markets lake; do
             curl -fsS --max-time 20 -o "data/$f.json.tmp" "https://live.6wire.ca/data/$f.json" \
               && node -e "JSON.parse(require('fs').readFileSync('data/$f.json.tmp','utf8'))" \
               && mv "data/$f.json.tmp" "data/$f.json" || rm -f "data/$f.json.tmp"
@@ -58,7 +58,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html 404.html CNAME config.js sw.js manifest.webmanifest assets data _site/
+          cp -r index.html tape.html 404.html CNAME config.js sw.js manifest.webmanifest assets data _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

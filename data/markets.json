@@ -1,39 +1,7 @@
 {
- "generatedAt": "2026-11-28T21:15:17.843Z",
+ "generatedAt": "2026-11-29T00:35:19.150Z",
  "disclaimer": "Market data is delayed and provided for information only — not for trading.",
  "quotes": [
-  {
-   "id": "tsx",
-   "source": "Twelve Data",
-   "sourceUrl": "https://twelvedata.com",
-   "delayed": true,
-   "status": "unavailable",
-   "reason": "No data source configured"
-  },
-  {
-   "id": "spx",
-   "source": "Twelve Data",
-   "sourceUrl": "https://twelvedata.com",
-   "delayed": true,
-   "status": "unavailable",
-   "reason": "No data source configured"
-  },
-  {
-   "id": "nasdaq",
-   "source": "Twelve Data",
-   "sourceUrl": "https://twelvedata.com",
-   "delayed": true,
-   "status": "unavailable",
-   "reason": "No data source configured"
-  },
-  {
-   "id": "dow",
-   "source": "Twelve Data",
-   "sourceUrl": "https://twelvedata.com",
-   "delayed": true,
-   "status": "unavailable",
-   "reason": "No data source configured"
-  },
   {
    "id": "cadusd",
    "source": "Bank of Canada",
@@ -45,7 +13,7 @@
    "asOf": "2026-11-27T16:30:00-05:00",
    "asOfLabel": "2026-11-27",
    "note": "Daily average rate",
-   "fetchedAt": "2026-11-28T21:15:17.706Z"
+   "fetchedAt": "2026-11-29T00:35:19.012Z"
   },
   {
    "id": "btc",
@@ -53,27 +21,11 @@
    "sourceUrl": "https://www.coingecko.com",
    "delayed": true,
    "status": "ok",
-   "price": 84618,
-   "changePct": -0.6803935254349007,
-   "asOf": "2026-11-28T21:14:39.000Z",
+   "price": 84461,
+   "changePct": -1.2568085011713732,
+   "asOf": "2026-11-29T00:34:13.000Z",
    "note": "24-hour change",
-   "fetchedAt": "2026-11-28T21:15:17.842Z"
-  },
-  {
-   "id": "gold",
-   "source": "Twelve Data",
-   "sourceUrl": "https://twelvedata.com",
-   "delayed": true,
-   "status": "unavailable",
-   "reason": "No data source configured"
-  },
-  {
-   "id": "wti",
-   "source": "Twelve Data",
-   "sourceUrl": "https://twelvedata.com",
-   "delayed": true,
-   "status": "unavailable",
-   "reason": "No data source configured"
+   "fetchedAt": "2026-11-29T00:35:19.150Z"
   }
  ]
 }

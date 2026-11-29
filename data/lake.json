@@ -1,0 +1,14 @@
+{
+ "generatedAt": "2026-11-29T00:35:19.029Z",
+ "source": {
+  "name": "NOAA GLERL CoastWatch",
+  "url": "https://coastwatch.glerl.noaa.gov/"
+ },
+ "cities": {
+  "toronto": {
+   "name": "Lake Ontario",
+   "tempC": 8,
+   "asOf": "2026-11-27T12:00:00.000Z"
+  }
+ }
+}

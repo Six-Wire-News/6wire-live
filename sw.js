@@ -9,18 +9,19 @@
  *    stale rather than passed off as current.
  *  - Third-party APIs and images are never intercepted or stored.
  */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = `6wire-shell-${VERSION}`;
 const DATA = `6wire-data-${VERSION}`;
 const PRECACHE = [
-  './', 'index.html', 'config.js', 'manifest.webmanifest',
-  'assets/css/base.css', 'assets/css/dashboard.css',
+  './', 'index.html', 'tape.html', 'config.js', 'manifest.webmanifest',
+  'assets/css/base.css', 'assets/css/dashboard.css', 'assets/css/tape.css',
   'assets/fonts/inter-latin-var.woff2', 'assets/fonts/montserrat-latin-800.woff2',
   'assets/images/favicon.svg',
-  'assets/js/main.js',
+  'assets/js/main.js', 'assets/js/tape-frame.js',
   'assets/js/core/data.js', 'assets/js/core/dom.js', 'assets/js/core/options.js', 'assets/js/core/time.js',
   'assets/js/lib/qr.js',
-  'assets/js/modules/air-quality.js', 'assets/js/modules/clock.js', 'assets/js/modules/intro.js', 'assets/js/modules/markets.js',
+  'assets/js/modules/air-quality.js', 'assets/js/modules/clock.js', 'assets/js/modules/intro.js', 'assets/js/modules/lake.js',
+  'assets/js/modules/market-tape.js', 'assets/js/modules/markets.js',
   'assets/js/modules/news.js', 'assets/js/modules/registry.js', 'assets/js/modules/settings.js',
   'assets/js/modules/ticker.js', 'assets/js/modules/transit.js', 'assets/js/modules/weather.js',
 ];

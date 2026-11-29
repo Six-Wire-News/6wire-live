@@ -1,5 +1,6 @@
 /**
- * Markets strip. Reads data/markets.json. Every figure is delayed and labelled
+ * Market figures shown inside the weather panel (CAD/USD and Bitcoin). Reads
+ * data/markets.json. Indexes and shares are covered by the ticker tape. Every figure is delayed and labelled
  * as such; an instrument without a working, licensed source is shown as
  * "Unavailable" — a price is never estimated or invented.
  */
@@ -81,9 +82,10 @@ export function startMarkets() {
       grid.replaceChildren(...cfg.instruments.map((i) => tile(i, quotes.get(i.id))));
 
       const sources = [...new Set((data.quotes || []).filter((q) => q.status === 'ok').map((q) => q.source))];
+      foot.title = data.disclaimer || cfg.disclaimer;
       foot.replaceChildren(
-        h('span', {}, data.disclaimer || cfg.disclaimer),
-        h('span', {}, sources.length ? `Sources: ${sources.join(', ')}` : 'No market data source configured'));
+        h('span', {}, 'Delayed · not for trading'),
+        h('span', {}, sources.length ? sources.join(', ') : 'No market data source configured'));
     },
     renderUnavailable(message) {
       grid.removeAttribute('role');

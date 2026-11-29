@@ -30,8 +30,7 @@ export const OPTIONAL_MODULES = {
   },
   lakeTemperature: {
     title: 'Lake Ontario water temperature',
-    planned: true,
-    notes: 'Candidate source: Environment and Climate Change Canada marine / buoy data via the MSC GeoMet API.',
+    load: () => import('./lake.js'),
   },
   webcams: {
     title: 'Public webcams',

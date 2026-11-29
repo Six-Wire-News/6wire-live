@@ -1,0 +1,11 @@
+/* Market ticker frame (tape.html). Sized in pixels because the embed is. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0C1117; }
+html[data-theme='light'], html[data-theme='light'] body { background: #fff; }
+body { position: relative; }
+tv-ticker-tape { display: block; width: calc(100% + 48px); min-height: 46px; }
+body::before, body::after { content: ""; position: absolute; top: 0; bottom: 0; width: 28px; z-index: 2; pointer-events: none; }
+body::before { left: 0; background: linear-gradient(90deg, #0C1117, transparent); }
+body::after { right: 0; background: linear-gradient(270deg, #0C1117, transparent); }
+html[data-theme='light'] body::before { background: linear-gradient(90deg, #fff, transparent); }
+html[data-theme='light'] body::after { background: linear-gradient(270deg, #fff, transparent); }
+@media (max-width: 640px) { tv-ticker-tape { min-height: 42px; } }

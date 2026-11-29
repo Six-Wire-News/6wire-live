@@ -35,6 +35,8 @@ export const CONFIG = {
       // Environment and Climate Change Canada public alert feed (Atom).
       ecccAlertFeed: 'https://weather.gc.ca/rss/battleboard/on61_e.xml',
       ecccAlertPage: 'https://weather.gc.ca/warnings/report_e.html?on61',
+      // Point on the lake, just off the waterfront, used for the water temperature.
+      lake: { name: 'Lake Ontario', latitude: 43.60, longitude: -79.35 },
     },
   },
 
@@ -182,16 +184,43 @@ export const CONFIG = {
      *
      * session: 'tsx' | 'us' | 'fx-daily' | 'crypto' | 'commodity'
      */
+    // Shown as two compact figures inside the weather panel. Indexes and
+    // shares are covered by the ticker tape below the header.
     instruments: [
-      { id: 'tsx',    label: 'S&P/TSX',  name: 'S&P/TSX Composite',            provider: 'twelvedata', symbol: 'GSPTSE',  session: 'tsx',       decimals: 2 },
-      { id: 'spx',    label: 'S&P 500',  name: 'S&P 500',                      provider: 'twelvedata', symbol: 'SPX',     session: 'us',        decimals: 2 },
-      { id: 'nasdaq', label: 'NASDAQ',   name: 'NASDAQ Composite',             provider: 'twelvedata', symbol: 'IXIC',    session: 'us',        decimals: 2 },
-      { id: 'dow',    label: 'DOW',      name: 'Dow Jones Industrial Average', provider: 'twelvedata', symbol: 'DJI',     session: 'us',        decimals: 2 },
       { id: 'cadusd', label: 'CAD/USD',  name: 'Canadian dollar in US dollars', provider: 'boc',       symbol: 'FXCADUSD', session: 'fx-daily', decimals: 4, prefix: 'US$' },
       { id: 'btc',    label: 'BITCOIN',  name: 'Bitcoin (CAD)',                provider: 'coingecko',  symbol: 'bitcoin', currency: 'cad', session: 'crypto', decimals: 0, prefix: '$' },
-      { id: 'gold',   label: 'GOLD',     name: 'Gold spot (USD/oz)',           provider: 'twelvedata', symbol: 'XAU/USD', session: 'commodity', decimals: 2, prefix: 'US$' },
-      { id: 'wti',    label: 'WTI OIL',  name: 'WTI crude oil (USD/bbl)',      provider: 'twelvedata', symbol: 'WTI/USD', session: 'commodity', decimals: 2, prefix: 'US$' },
     ],
+    /**
+     * Ticker tape under the header: a TradingView embed (third party). The
+     * script and its data load from TradingView only when markets are shown;
+     * it is skipped in demo mode and offline. Symbols use TradingView's
+     * EXCHANGE:SYMBOL form.
+     */
+    tape: {
+      enabled: true,
+      script: 'https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js',
+      symbols: [
+        'TSX:TSX', 'TSX:TX60', 'FX:USDCAD', 'TVC:USOIL', 'TVC:GOLD', 'BITSTAMP:BTCUSD', 'FOREXCOM:SPXUSD',
+        'TSX:RY', 'TSX:TD', 'TSX:BNS', 'TSX:BMO', 'TSX:CM', 'TSX:NA', 'TSX:MFC', 'TSX:SLF', 'TSX:IFC', 'TSX:POW',
+        'TSX:BN', 'TSX:BAM', 'TSX:FFH', 'TSX:BIP', 'TSX:ENB', 'TSX:TRP', 'TSX:SU', 'TSX:CNQ', 'TSX:CVE', 'TSX:IMO',
+        'TSX:PPL', 'TSX:TOU', 'TSX:CNR', 'TSX:CP', 'TSX:WCN', 'TSX:WSP', 'TSX:TRI', 'TSX:CAE', 'TSX:SHOP', 'TSX:CSU',
+        'TSX:GIB.A', 'TSX:CLS', 'TSX:OTEX', 'TSX:RCI.B', 'TSX:BCE', 'TSX:T', 'TSX:AEM', 'TSX:ABX', 'TSX:WPM', 'TSX:FNV',
+        'TSX:NTR', 'TSX:TECK.B', 'TSX:FM', 'TSX:K', 'TSX:CCO', 'TSX:ATD', 'TSX:L', 'TSX:DOL', 'TSX:MRU', 'TSX:WN',
+        'TSX:QSR', 'TSX:MG', 'TSX:SAP', 'TSX:GIL', 'TSX:CTC.A', 'TSX:CCL.B', 'TSX:FTS', 'TSX:H', 'TSX:EMA', 'TSX:FSV',
+      ],
+    },
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Lake water temperature — NOAA Great Lakes Surface Environmental      */
+  /* Analysis (satellite-derived, one value a day). Collected by the      */
+  /* workflow into data/lake.json.                                        */
+  /* ------------------------------------------------------------------ */
+  lake: {
+    refreshMinutes: 30,
+    staleHours: 96,         // the analysis is daily and can lag a day or two
+    endpoint: 'https://apps.glerl.noaa.gov/erddap/griddap/GLSEA_ACSPO_GCS.csv',
+    attribution: { name: 'NOAA GLERL CoastWatch', url: 'https://coastwatch.glerl.noaa.gov/' },
   },
 
   /* ------------------------------------------------------------------ */
@@ -255,7 +284,7 @@ export const CONFIG = {
   modules: {
     airQuality: true,       // Open-Meteo air quality (shown in the weather panel)
     sportsScores: false,
-    lakeTemperature: false,
+    lakeTemperature: true,  // NOAA lake surface temperature (shown in the weather panel)
     webcams: false,
     electricityDemand: false,
     communityEvents: false,
