@@ -9,7 +9,7 @@
  *    stale rather than passed off as current.
  *  - Third-party APIs and images are never intercepted or stored.
  */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL = `6wire-shell-${VERSION}`;
 const DATA = `6wire-data-${VERSION}`;
 const PRECACHE = [
@@ -68,12 +68,19 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.open(SHELL).then(async (cache) => {
-      const key = request.mode === 'navigate' ? new Request(new URL('index.html', self.registration.scope)) : request;
-      const cached = await cache.match(key, { ignoreSearch: request.mode === 'navigate' });
+      // Only the dashboard itself maps to the cached index.html. Other pages
+      // (tape.html, the framed market ticker) are cached under their own path;
+      // treating every navigation as index.html would load the dashboard
+      // inside its own ticker frame.
+      const navigate = request.mode === 'navigate';
+      const isDashboard = navigate && (path === '' || path === 'index.html');
+      const key = isDashboard ? new Request(new URL('index.html', self.registration.scope))
+        : navigate ? new Request(url.origin + url.pathname)
+          : request;
+      const cached = await cache.match(key, { ignoreSearch: isDashboard });
       const network = fetch(request)
         .then((response) => {
-          if (response.ok && response.type === 'basic' && request.mode !== 'navigate') cache.put(request, response.clone());
-          else if (response.ok && request.mode === 'navigate' && !url.pathname.endsWith('404.html')) cache.put(key, response.clone());
+          if (response.ok && response.type === 'basic' && !url.pathname.endsWith('404.html')) cache.put(key, response.clone());
           return response;
         })
         .catch(() => cached || Response.error());
