@@ -93,10 +93,9 @@ export const CONFIG = {
       {
         id: '6wire', name: '6Wire', homepage: 'https://www.6wire.ca',
         url: 'https://www.6wire.ca/feeds/posts/default?alt=rss',
+        // Each post's featured image is shown (6Wire's own picture, with its
+        // photo credit in the corner). `imageExclude: '<regex>'` can skip some.
         category: 'toronto', images: true, max: 25, maxAgeHours: 168, priority: true,
-        // Skip auto-generated "headline card" graphics: they repeat the headline as
-        // text inside the picture. Real photos are shown.
-        imageExclude: '/card\.(png|jpe?g|webp)$',
         categoryMap: { sports: 'sports', business: 'business', technology: 'technology', tech: 'technology', ontario: 'ontario', canada: 'canada', world: 'world' },
       },
       {

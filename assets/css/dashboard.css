@@ -602,3 +602,17 @@ html[data-kiosk='on'] .ticker.is-paused .ticker__track { animation-play-state: p
 @media (max-width: 899px), (orientation: portrait) and (max-width: 1199px) {
   .intro { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 }
+
+/* Phones and tablets: the story photo is a banner above the text, shown whole
+   (it carries the photo credit), instead of sitting behind the headline. */
+@media (max-width: 899px), (orientation: portrait) and (max-width: 1199px) {
+  /* A fixed height, so the page below does not jump as stories rotate. */
+  .news__stage:has(.story--image) { min-height: calc(52.5vw + 22rem); }
+  .story--image { justify-content: flex-start; gap: 1rem; padding-top: 0; }
+  .story--image .story__media {
+    position: relative; inset: auto; z-index: 0; flex: none;
+    margin: 0 -1.1rem; aspect-ratio: 1200 / 630;
+  }
+  .story--image .story__media::after { content: none; }
+  .story--image .story__summary { -webkit-line-clamp: 3; }
+}

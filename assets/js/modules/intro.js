@@ -45,6 +45,7 @@ export function startIntro() {
   let handshake = null;
   let safety = null;
   let stall = null;
+  let starter = null;
   // Playlist progress: which video is playing, how many have finished, and
   // whether the end of the current one has already been counted.
   let list = [];
@@ -75,6 +76,7 @@ export function startIntro() {
     clearInterval(handshake);
     clearTimeout(safety);
     clearTimeout(stall);
+    clearInterval(starter);
     removeEventListener('message', onMessage);
     document.removeEventListener('keydown', onKey, true);
     root.hidden = true;
@@ -94,6 +96,7 @@ export function startIntro() {
     // the "ended" state, or the playhead reaching the reported duration.
     if (data.info?.duration > 0) duration = data.info.duration;
     const atEnd = duration > 0 && data.info?.currentTime >= duration - 0.6;
+    if (data.info?.currentTime > 1.5) clearInterval(starter);   // really under way
     if (Array.isArray(data.info?.playlist)) list = data.info.playlist;
     if (Number.isInteger(data.info?.playlistIndex)) index = data.info.playlistIndex;
 
@@ -113,9 +116,26 @@ export function startIntro() {
       endedIndex = index;
       duration = 0;
       stall = setTimeout(close, 10_000);                   // the next video never started
+      nudgePlay();
       return;
     }
     if (typeof data.info?.muted === 'boolean') { muted = data.info.muted; syncSound(); }
+  }
+
+  /**
+   * The autoplay setting alone is not always honoured (playlists and phones in
+   * particular), so ask the player to start until the video is really under
+   * way, for about ten seconds at most. It stops there, so a viewer who pauses
+   * the video afterwards is left alone.
+   */
+  function nudgePlay() {
+    clearInterval(starter);
+    let tries = 0;
+    starter = setInterval(() => {
+      tries += 1;
+      if (!state.open || tries > 16) { clearInterval(starter); return; }
+      command('playVideo');
+    }, 600);
   }
 
   /** Safety net, restarted for each video: close even if the end is never reported. */
@@ -148,6 +168,7 @@ export function startIntro() {
     const hello = () => { send({ event: 'listening' }); command('addEventListener', ['onStateChange']); };
     hello();
     handshake = setInterval(hello, 500);
+    nudgePlay();
   });
 
   state.open = true;
