@@ -9,8 +9,10 @@
  *  - Browsers do not allow a page to start a video with sound, so it starts
  *    muted with a "Turn sound on" button.
  *  - Closes when the video ends, on Skip / Escape, or after a safety timeout.
+ *  - The "Play video" button beside the story controls plays it again any time.
  */
 import { CONFIG } from '../../../config.js';
+import { ICONS } from '../core/dom.js';
 import { session } from '../core/options.js';
 
 const ORIGIN = 'https://www.youtube-nocookie.com';
@@ -21,6 +23,10 @@ const cfg = CONFIG.intro || {};
 const playlistId = /^[\w-]{12,64}$/.test(cfg.playlistId || '') ? cfg.playlistId : '';
 const videoId = /^[\w-]{6,20}$/.test(cfg.youtubeId || '') ? cfg.youtubeId : '';
 
+/** Whether there is a video to show at all (also decides if the Play video button appears). */
+const available = () => Boolean(cfg.enabled && (playlistId || videoId) && !session.demo);
+
+/** Whether it should start by itself when the page opens. */
 function shouldPlay() {
   if (!cfg.enabled || (!playlistId && !videoId)) return false;
   if (session.intro === false) return false;
@@ -35,11 +41,17 @@ export function startIntro() {
   const root = document.getElementById('intro');
   const state = { open: false };
   const api = { isOpen: () => state.open };
-  if (!root || !shouldPlay()) return api;
+  if (!root || !available()) return api;
 
   const holder = document.getElementById('intro-frame');
   const skipBtn = document.getElementById('intro-skip');
   const soundBtn = document.getElementById('intro-sound');
+  const playBtn = document.getElementById('news-video');
+
+  /** Opens the player. Runs by itself once per visit, and again from the Play video button. */
+  function play() {
+  if (state.open || !navigator.onLine) return;
+  const listeners = new AbortController();
   let muted = true;
   let duration = 0;
   let handshake = null;
@@ -77,9 +89,9 @@ export function startIntro() {
     clearTimeout(safety);
     clearTimeout(stall);
     clearInterval(starter);
-    removeEventListener('message', onMessage);
-    document.removeEventListener('keydown', onKey, true);
+    listeners.abort();
     root.hidden = true;
+    if (playBtn) playBtn.disabled = false;
     const hadFocus = root.contains(document.activeElement);
     frame.remove();                                        // stops playback and all YouTube activity
     if (hadFocus) document.getElementById('news')?.focus();
@@ -158,10 +170,10 @@ export function startIntro() {
     if (muted) command('mute');
     else { command('unMute'); command('setVolume', [100]); command('playVideo'); }
     syncSound();
-  });
-  skipBtn.addEventListener('click', close);
-  addEventListener('message', onMessage);
-  document.addEventListener('keydown', onKey, true);
+  }, { signal: listeners.signal });
+  skipBtn.addEventListener('click', close, { signal: listeners.signal });
+  addEventListener('message', onMessage, { signal: listeners.signal });
+  document.addEventListener('keydown', onKey, { capture: true, signal: listeners.signal });
 
   frame.addEventListener('load', () => {
     // Ask the player to report its state; repeat until it answers.
@@ -172,11 +184,20 @@ export function startIntro() {
   });
 
   state.open = true;
+  if (playBtn) playBtn.disabled = true;
   holder.replaceChildren(frame);
   root.hidden = false;
   syncSound();
   try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* storage blocked */ }
   armSafety();
+  }
+
+  if (playBtn) {
+    playBtn.innerHTML = ICONS.video;
+    playBtn.hidden = false;
+    playBtn.addEventListener('click', play);
+  }
+  if (shouldPlay()) play();
 
   return api;
 }

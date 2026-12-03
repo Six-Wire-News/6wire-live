@@ -1,6 +1,10 @@
 /**
  * Rotating top-stories presentation. Reads data/news.json (built by the collector).
  * Only stories from CONFIG.news.mainSources are rotated here; all sources go to the ticker.
+ *
+ * Sponsored videos (CONFIG.ads) take a turn in the rotation after every few
+ * stories. They are our own files, start muted, are labelled "Sponsored", and
+ * hand back to the next story when they end, fail to load, or are skipped.
  */
 import { CONFIG } from '../../../config.js';
 import { bus, createModule, loadData } from '../core/data.js';
@@ -13,6 +17,17 @@ const cfg = CONFIG.news;
 const mainSources = new Set(cfg.mainSources || []);
 const labels = Object.fromEntries(cfg.categories.map((c) => [c.id, c.label]));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const adsCfg = CONFIG.ads || {};
+const DAY_MS = 86_400_000;
+
+/** Ads that are valid and inside their run dates today. */
+function liveAds() {
+  const now = Date.now();
+  return (adsCfg.items || []).filter((ad) => ad
+    && /^assets\/ads\/[\w.-]+\.mp4$/.test(ad.src || '')
+    && (!ad.starts || !(Date.parse(ad.starts) > now))
+    && (!ad.ends || !(Date.parse(ad.ends) + DAY_MS < now)));
+}
 
 export function startNews() {
   const root = document.getElementById('news');
@@ -33,6 +48,9 @@ export function startNews() {
   let userPaused = false;
   let remaining = 0;   // ms left on the current story when paused
   let startedAt = 0;
+  let ad = null;        // { video, fallback } while a sponsored video is on screen
+  let sinceAd = 0;      // stories shown since the last one
+  let adTurn = 0;
 
   const rotateMs = () => options.rotateSeconds * 1000;
 
@@ -80,11 +98,8 @@ export function startNews() {
     return article;
   }
 
-  function show(newIndex, { instant = false } = {}) {
-    if (!items.length) return;
-    index = (newIndex + items.length) % items.length;
-    const item = items[index];
-    const article = buildStory(item, index);
+  /** Puts an <article> on the stage and fades the previous one out. */
+  function present(article, instant) {
     const old = current;
     stage.append(article);
     current = article;
@@ -100,10 +115,84 @@ export function startNews() {
       setTimeout(() => old.remove(), instant || reducedMotion.matches ? 0 : 650);
     }
     stage.querySelectorAll('.loader, .empty').forEach((el) => el.remove());
+  }
+
+  function show(newIndex, { instant = false } = {}) {
+    if (!items.length) return;
+    endAd();
+    index = (newIndex + items.length) % items.length;
+    present(buildStory(items[index], index), instant);
+    sinceAd += 1;
 
     const upcoming = items[(index + 1) % items.length];
     nextEl.textContent = items.length > 1 ? `${labels[upcoming.category] || 'News'} — ${upcoming.title}` : '';
     restartTimer(rotateMs());
+  }
+
+  /* ------------------------------ sponsored ----------------------------- */
+
+  const adDue = () => adsCfg.enabled && !session.demo && navigator.onLine && !reducedMotion.matches
+    && sinceAd >= Math.max(1, Number(adsCfg.everyStories) || 5) && liveAds().length > 0;
+
+  /** The automatic step: the next story, or a sponsored video when one is due. */
+  function advance() {
+    if (adDue()) showAd(); else show(index + 1);
+  }
+
+  function endAd() {
+    if (!ad) return;
+    clearTimeout(ad.fallback);
+    ad.video.pause();
+    ad = null;
+  }
+
+  function showAd() {
+    const list = liveAds();
+    const item = list[adTurn % list.length];
+    adTurn += 1;
+    sinceAd = 0;
+    clearTimeout(timer);
+
+    const href = safeHref(item.url);
+    const name = String(item.advertiser || '').slice(0, 60);
+    const video = document.createElement('video');
+    video.className = 'ad__video';
+    video.muted = true;                 // browsers only start unattended video muted
+    video.setAttribute('muted', '');
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.preload = 'auto';
+    video.disablePictureInPicture = true;
+    video.setAttribute('aria-label', `Advertisement from ${name}`);
+    video.src = item.src;
+
+    const article = h('article', { class: 'story story--ad', 'aria-label': `${adsCfg.label || 'Sponsored'}: ${name}` },
+      h('div', { class: 'ad__bar' },
+        h('span', { class: 'chip chip--ad' }, h('span', {}, adsCfg.label || 'Sponsored')),
+        h('span', { class: 'ad__by' }, name),
+        href && h('a', { class: 'ad__link', href, target: '_blank', rel: 'noopener noreferrer sponsored' }, `${hostOf(href)} ↗`)),
+      h('div', { class: 'ad__frame' }, video));
+
+    const mine = { video, fallback: null };
+    const done = () => { if (ad === mine) show(index + 1); };
+    const ms = Math.min(60, Math.max(3, Number(item.seconds) || 15)) * 1000;
+    mine.arm = (left) => { clearTimeout(mine.fallback); mine.fallback = setTimeout(done, left + 4000); };
+    // A pause that lands while the video is still starting rejects play() with
+    // an AbortError; that is not a failure, so only real refusals skip the ad.
+    const skipUnlessPaused = (error) => { if (error?.name !== 'AbortError') done(); };
+    mine.failed = skipUnlessPaused;
+    video.addEventListener('ended', done);
+    video.addEventListener('error', done);
+
+    present(article, false);
+    ad = mine;
+    root.style.setProperty('--rotate', `${ms}ms`);
+    progress.classList.remove('is-running');
+    void progress.offsetWidth;
+    progress.classList.add('is-running');
+    if (isPaused()) return;             // applyPause starts it on resume
+    mine.arm(ms);
+    video.play().catch(skipUnlessPaused);
   }
 
   function showEmpty(title, detail) {
@@ -117,6 +206,7 @@ export function startNews() {
   /* ------------------------------ rotation ----------------------------- */
 
   function restartTimer(ms) {
+    if (ad) return;                     // a sponsored video runs on its own clock
     clearTimeout(timer);
     remaining = ms;
     startedAt = Date.now();
@@ -125,7 +215,7 @@ export function startNews() {
     if (ms === rotateMs()) { void progress.offsetWidth; } // restart the bar only for a new story
     progress.classList.add('is-running');
     if (isPaused() || items.length < 2) return;
-    timer = setTimeout(() => show(index + 1), ms);
+    timer = setTimeout(advance, ms);
   }
 
   const isPaused = () => userPaused || document.hidden;
@@ -135,13 +225,22 @@ export function startNews() {
     toggleBtn.innerHTML = userPaused ? ICONS.play : ICONS.pause;
     toggleBtn.setAttribute('aria-pressed', String(userPaused));
     toggleBtn.setAttribute('aria-label', userPaused ? 'Resume story rotation' : 'Pause story rotation');
+    if (ad) {
+      const { video } = ad;
+      if (isPaused()) { clearTimeout(ad.fallback); video.pause(); return; }
+      const left = Number.isFinite(video.duration) ? (video.duration - video.currentTime) * 1000 : 15_000;
+      const mine = ad;
+      mine.arm(left);
+      video.play().catch(mine.failed);
+      return;
+    }
     if (isPaused()) {
       clearTimeout(timer);
       remaining = Math.max(1500, remaining - (Date.now() - startedAt));
     } else if (items.length > 1) {
       startedAt = Date.now();
       clearTimeout(timer);
-      timer = setTimeout(() => show(index + 1), remaining || rotateMs());
+      timer = setTimeout(advance, remaining || rotateMs());
     }
   }
 

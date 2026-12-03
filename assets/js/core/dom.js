@@ -44,6 +44,7 @@ export const ICONS = {
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   pause: svg('<path d="M8 5v14M16 5v14"/>', ' stroke-width="3"'),
   play: svg('<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>'),
+  video: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9v6l5-3z" fill="currentColor"/>'),
   prev: svg('<path d="M15 5l-7 7 7 7"/>'),
   next: svg('<path d="M9 5l7 7-7 7"/>'),
   alert: svg('<path d="M12 3.500L2.500 20h19z"/><path d="M12 10v4.500M12 17.500v.010"/>'),

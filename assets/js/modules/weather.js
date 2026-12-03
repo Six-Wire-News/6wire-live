@@ -81,10 +81,11 @@ export function startWeather() {
       stats,
       forecast);
 
-    foot.replaceChildren(
+    foot.replaceChildren(...[
       h('span', {}, 'Weather: ', h('a', { href: cfg.attribution.url, target: '_blank', rel: 'noopener noreferrer' }, cfg.attribution.name), ' (CC BY 4.0)'),
       lake.length ? h('span', {}, 'Lake: NOAA GLERL') : null,
-      h('span', {}, 'Alerts: Environment Canada'));
+      h('span', {}, 'Alerts: Environment Canada'),
+    ].filter(Boolean));
   }
 
   const module = createModule({

@@ -268,6 +268,30 @@ export const CONFIG = {
   /* Optional modules — see assets/js/modules/registry.js                 */
   /* ------------------------------------------------------------------ */
   /* ------------------------------------------------------------------ */
+  /* Sponsored video — short ads shown between top stories.               */
+  /* Files live in assets/ads/ (MP4, H.264, 1920×1080, 15 s or less,      */
+  /* 10 MB or less, designed to work without sound). Each one is shown    */
+  /* with a "Sponsored" label and the advertiser's name. Nothing is       */
+  /* loaded from the advertiser and no viewer data is collected.          */
+  /* ------------------------------------------------------------------ */
+  ads: {
+    enabled: true,
+    everyStories: 5,        // one ad after this many stories
+    label: 'Sponsored',
+    items: [
+      {
+        id: 'giftlist-news-15s',
+        advertiser: 'Gift List',
+        src: 'assets/ads/giftlist-news-15s.mp4',
+        url: 'https://giftlist.ca',
+        seconds: 15,
+        starts: '',         // optional 'YYYY-MM-DD'; empty = already running
+        ends: '',           // optional 'YYYY-MM-DD' (last day shown); empty = no end date
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
   /* Welcome video — plays once per browser session when the page opens.  */
   /* It is a YouTube embed (privacy-enhanced youtube-nocookie.com player); */
   /* nothing is requested from YouTube when this is disabled or skipped    */

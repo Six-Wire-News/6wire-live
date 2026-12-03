@@ -9,7 +9,7 @@
  *    stale rather than passed off as current.
  *  - Third-party APIs and images are never intercepted or stored.
  */
-const VERSION = 'v7';
+const VERSION = 'v9';
 const SHELL = `6wire-shell-${VERSION}`;
 const DATA = `6wire-data-${VERSION}`;
 const PRECACHE = [
@@ -51,6 +51,10 @@ self.addEventListener('fetch', (event) => {
 
   const scope = new URL(self.registration.scope).pathname;
   const path = url.pathname.startsWith(scope) ? url.pathname.slice(scope.length) : url.pathname;
+
+  // Sponsored videos go straight to the network: browsers fetch video in
+  // byte ranges, which this cache does not serve.
+  if (path.startsWith('assets/ads/')) return;
 
   if (path.startsWith('data/')) {
     // Cache under the bare path so the cache-busting ?t= stamp does not create duplicates.

@@ -616,3 +616,21 @@ html[data-kiosk='on'] .ticker.is-paused .ticker__track { animation-play-state: p
   .story--image .story__media::after { content: none; }
   .story--image .story__summary { -webkit-line-clamp: 3; }
 }
+
+/* --------------------------- sponsored video --------------------------- */
+.story--ad { padding: 0; justify-content: flex-start; background: #0B0F14; }
+.ad__bar {
+  display: flex; align-items: center; gap: 0.9rem; flex: none;
+  padding: 0.6rem 1.25rem; border-bottom: 1px solid rgba(242, 244, 247, 0.12); color: #F2F4F7;
+}
+.chip--ad { background: #F2F4F7; color: #0B0F14; }
+.ad__by { font: 800 1.1rem/1 var(--font-display); letter-spacing: 0.01em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad__link { margin-left: auto; color: #F2F4F7; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+.ad__frame { flex: 1; min-height: 0; display: flex; background: #000; }
+.ad__video { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 899px), (orientation: portrait) and (max-width: 1199px) {
+  .story--ad { padding: 0; }
+  .ad__bar { padding: 0.55rem 0.9rem; gap: 0.6rem; }
+  .ad__by { font-size: 0.95rem; }
+  .ad__link { font-size: 0.85rem; }
+}
