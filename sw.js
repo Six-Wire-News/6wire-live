@@ -9,7 +9,7 @@
  *    stale rather than passed off as current.
  *  - Third-party APIs and images are never intercepted or stored.
  */
-const VERSION = 'v9';
+const VERSION = 'v10';
 const SHELL = `6wire-shell-${VERSION}`;
 const DATA = `6wire-data-${VERSION}`;
 const PRECACHE = [

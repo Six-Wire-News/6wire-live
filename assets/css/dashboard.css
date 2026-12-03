@@ -634,3 +634,9 @@ html[data-kiosk='on'] .ticker.is-paused .ticker__track { animation-play-state: p
   .ad__by { font-size: 0.95rem; }
   .ad__link { font-size: 0.85rem; }
 }
+/* Phones and tablets: the card shrinks to the 16:9 video while an ad plays. */
+@media (max-width: 899px), (orientation: portrait) and (max-width: 1199px) {
+  .news__stage:has(.story--ad.is-in) { min-height: 0; }
+  .story--ad.is-in { position: relative; inset: auto; }
+  .story--ad .ad__frame { flex: none; aspect-ratio: 16 / 9; }
+}
