@@ -166,6 +166,13 @@
         <label class="switch"><input type="checkbox" name="ticker"><span>Show headline ticker</span></label>
       </fieldset>
 
+      <!-- Shown only inside the 6Wire Live Android app. -->
+      <fieldset id="settings-appads" hidden>
+        <legend>Ads in this app</legend>
+        <p class="settings__note" id="appads-status" role="status"></p>
+        <button class="btn btn--ghost" type="button" id="appads-watch">Hide the banner for 24 hours</button>
+      </fieldset>
+
       <div class="settings__keys">
         <p><kbd>F</kbd> full screen · <kbd>S</kbd> settings · <kbd>←</kbd> <kbd>→</kbd> stories · <kbd>Space</kbd> pause stories · <kbd>T</kbd> pause ticker</p>
         <p id="settings-override" hidden>Some options are fixed by this page's address and will return on reload.</p>
@@ -182,7 +189,7 @@
         Transit and road data from the TTC, Metrolinx and the City of Toronto (Open Government Licence – Toronto) ·
         Exchange rate from the <a href="https://www.bankofcanada.ca" target="_blank" rel="noopener">Bank of Canada</a> ·
         Crypto data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.
-        Headlines belong to their publishers and link to the original articles. No tracking, no advertising.
+        Headlines belong to their publishers and link to the original articles. Sponsored videos are labelled.
       </p>
     </form>
   </dialog>

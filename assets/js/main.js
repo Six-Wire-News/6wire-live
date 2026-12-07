@@ -7,6 +7,7 @@ import { CONFIG } from '../../config.js';
 import { ICONS } from './core/dom.js';
 import { onOptionsChange, options, session } from './core/options.js';
 import { startClock } from './modules/clock.js';
+import { startAppAds } from './modules/app-ads.js';
 import { startIntro } from './modules/intro.js';
 import { startMarkets } from './modules/markets.js';
 import { startMarketTape } from './modules/market-tape.js';
@@ -79,6 +80,7 @@ guard('markets', startMarkets);
 guard('market tape', startMarketTape);
 guard('transit', startTransit);
 guard('intro', startIntro);
+guard('app ads', startAppAds);
 startOptionalModules().catch((error) => console.error('[6Wire] optional modules', error));
 
 /* ------------------------------- keyboard ------------------------------- */

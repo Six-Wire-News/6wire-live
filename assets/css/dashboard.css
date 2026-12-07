@@ -640,3 +640,7 @@ html[data-kiosk='on'] .ticker.is-paused .ticker__track { animation-play-state: p
   .story--ad.is-in { position: relative; inset: auto; }
   .story--ad .ad__frame { flex: none; aspect-ratio: 16 / 9; }
 }
+
+/* Settings: the in-app "hide the banner" control. */
+.settings__note { margin: 0; font-size: 0.9em; line-height: 1.45; color: var(--text-soft); }
+#settings-appads .btn { align-self: flex-start; }
