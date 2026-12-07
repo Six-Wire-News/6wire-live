@@ -74,6 +74,8 @@ export const session = Object.freeze({
   kiosk: flag('kiosk') === true,
   demo: flag('demo') === true,
   intro: flag('intro'),   // undefined = default behaviour
+  // True inside the 6Wire Live Android app, which adds this marker to its browser name.
+  app: navigator.userAgent.includes('6WireLiveApp/') || flag('app') === true,
   cityId: CONFIG.cities[cityKey] ? cityKey : CONFIG.defaultCity,
   city: CONFIG.cities[cityKey] || CONFIG.cities[CONFIG.defaultCity],
   overridden: Object.keys(urlOverrides()),

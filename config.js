@@ -63,6 +63,9 @@ export const CONFIG = {
     // screen falls back to the other sources rather than going blank.
     // Use [] to rotate stories from every feed.
     mainSources: ['6wire'],
+    // Feeds left out inside the Android app, which carries advertising: their
+    // terms allow non-commercial use only. Matched by the start of the feed id.
+    appExcludeSources: ['cbc-'],
     summaryLength: 260,
     showQr: true,
     categories: [

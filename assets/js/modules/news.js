@@ -282,7 +282,9 @@ export function startNews() {
     staleMs: cfg.staleMinutes * 60_000,
     load: () => loadData('news.json'),
     render(data) {
-      const everything = (data.items || []).filter((i) => i && i.title && i.id);
+      const barred = session.app ? (cfg.appExcludeSources || []) : [];
+      const everything = (data.items || []).filter((i) => i && i.title && i.id
+        && !barred.some((prefix) => String(i.sourceId || '').startsWith(prefix)));
       bus.emit('news', everything);   // the ticker carries every source
       // The main screen shows only the configured sources, newest first. If they
       // have nothing (or in demo mode), fall back to everything rather than go blank.
