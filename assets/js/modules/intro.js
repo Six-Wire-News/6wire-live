@@ -91,6 +91,7 @@ export function startIntro() {
     clearInterval(starter);
     listeners.abort();
     root.hidden = true;
+    root.parentElement?.classList.remove('is-video');
     if (playBtn) playBtn.disabled = false;
     const hadFocus = root.contains(document.activeElement);
     frame.remove();                                        // stops playback and all YouTube activity
@@ -187,6 +188,7 @@ export function startIntro() {
   if (playBtn) playBtn.disabled = true;
   holder.replaceChildren(frame);
   root.hidden = false;
+  root.parentElement?.classList.add('is-video');   // lets phones size the card to the video
   syncSound();
   try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* storage blocked */ }
   armSafety();

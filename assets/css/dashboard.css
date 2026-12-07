@@ -587,8 +587,8 @@ html[data-kiosk='on'] .ticker.is-paused .ticker__track { animation-play-state: p
 @media (max-width: 899px), (orientation: portrait) and (max-width: 1199px) {
   .intro { position: static; order: -1; }
   .intro__frame { aspect-ratio: 16 / 9; }
-  .news:has(> .intro:not([hidden])) { min-height: 0; height: auto; }
-  .news:has(> .intro:not([hidden])) > :not(.intro) { display: none; }
+  .news.is-video { min-height: 0; height: auto; }
+  .news.is-video > :not(.intro) { display: none; }
   .intro__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .intro__bar { gap: 0.6rem; }
   .intro__btn { padding: 0.5rem 0.75rem; font-size: 0.85rem; }

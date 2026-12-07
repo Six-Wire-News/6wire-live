@@ -28,7 +28,8 @@ export function startAppAds() {
     const adFree = until > Date.now();
     button.hidden = adFree;
     button.disabled = false;
-    status.textContent = adFree ? `The banner is hidden until ${when(until)}.` : (NOTES[state?.result] || OFFER);
+    // The time already ends in a full stop ("p.m."), so none is added.
+    status.textContent = adFree ? `The banner is hidden until ${when(until)}` : (NOTES[state?.result] || OFFER);
   }
 
   bridge.onmessage = (event) => {
