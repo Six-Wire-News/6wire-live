@@ -263,25 +263,46 @@ async function collectGo() {
   if (!key) { const e = new Error('No API key configured'); e.notConfigured = true; throw e; }
   const json = await get(`${CONFIG.transit.go.url}?key=${encodeURIComponent(key)}`, { as: 'json', headers: { Accept: 'application/json' } });
   const messages = json?.Messages?.Message ?? json?.Messages ?? [];
-  return (Array.isArray(messages) ? messages : [messages])
-    .filter((m) => m && (m.SubjectEnglish || m.BodyEnglish))
-    .filter((m) => !m.Status || !/^(del|exp)/i.test(m.Status))
+  // Metrolinx lists months-old elevator and stop notices first, so rank by what
+  // affects a trip most, newest first, and fold the per-line copies of one notice.
+  const tier = (m) => {
+    const kind = `${m.SubCategory || ''} ${m.Category || ''}`;
+    if (/elevator|escalator/i.test(kind)) return 3;
+    if (/stop location|stop relocation/i.test(kind)) return 2;
+    if (/delay|cancel|suspend|disruption|no service/i.test(kind)) return 0;
+    return 1;
+  };
+  const merged = new Map();
+  for (const m of (Array.isArray(messages) ? messages : [messages])) {
+    if (!m || !(m.SubjectEnglish || m.BodyEnglish)) continue;
+    if (m.Status && /^(del|exp)/i.test(m.Status)) continue;
+    const lines = (m.Lines?.Line ?? m.Lines ?? []);
+    const routes = (Array.isArray(lines) ? lines : [lines]).map((l) => l?.Code).filter(Boolean);
+    const posted = Date.parse(m.PostedDateTime);
+    const key = `${m.SubjectEnglish || ''}|${m.BodyEnglish || ''}`;
+    const seen = merged.get(key);
+    if (seen) {
+      for (const r of routes) if (!seen.routes.includes(r)) seen.routes.push(r);
+      seen.tier = Math.min(seen.tier, tier(m));
+      continue;
+    }
+    merged.set(key, { m, routes, tier: tier(m), posted: Number.isFinite(posted) ? posted : 0 });
+  }
+  return [...merged.values()]
+    .sort((x, y) => x.tier - y.tier || y.posted - x.posted)
     .slice(0, 30)
-    .map((m) => {
-      const lines = (m.Lines?.Line ?? m.Lines ?? []);
-      return {
-        id: `go-${hash(String(m.Code ?? m.SubjectEnglish))}`,
-        agency: 'go',
-        title: truncate(toPlainText(m.SubjectEnglish || m.BodyEnglish), 200),
-        description: m.SubjectEnglish ? truncate(toPlainText(m.BodyEnglish || ''), 280) : '',
-        label: toPlainText(m.SubCategory || m.Category || 'Service alert'),
-        major: /cancel|suspend|no service|major/i.test(`${m.SubjectEnglish} ${m.SubCategory}`),
-        routes: (Array.isArray(lines) ? lines : [lines]).map((l) => l?.Code).filter(Boolean).slice(0, 6),
-        start: Number.isFinite(Date.parse(m.PostedDateTime)) ? iso(Date.parse(m.PostedDateTime)) : null,
-        end: null,
-        url: CONFIG.transit.go.homepage,
-      };
-    });
+    .map(({ m, routes, posted }) => ({
+      id: `go-${hash(String(m.Code ?? m.SubjectEnglish))}`,
+      agency: 'go',
+      title: truncate(toPlainText(m.SubjectEnglish || m.BodyEnglish), 200),
+      description: m.SubjectEnglish ? truncate(toPlainText(m.BodyEnglish || ''), 280) : '',
+      label: toPlainText(m.SubCategory || m.Category || 'Service alert'),
+      major: /cancel|suspend|no service|major/i.test(`${m.SubjectEnglish} ${m.SubCategory}`),
+      routes: routes.slice(0, 6),
+      start: posted ? iso(posted) : null,
+      end: null,
+      url: CONFIG.transit.go.homepage,
+    }));
 }
 
 async function collectRoads() {
