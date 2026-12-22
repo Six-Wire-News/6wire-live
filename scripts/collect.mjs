@@ -266,7 +266,7 @@ async function collectGo() {
   // Metrolinx lists months-old elevator and stop notices first, so rank by what
   // affects a trip most, newest first, and fold the per-line copies of one notice.
   const tier = (m) => {
-    const kind = `${m.SubCategory || ''} ${m.Category || ''}`;
+    const kind = String(m.SubCategory || m.Category || '');
     if (/elevator|escalator/i.test(kind)) return 3;
     if (/stop location|stop relocation/i.test(kind)) return 2;
     if (/delay|cancel|suspend|disruption|no service/i.test(kind)) return 0;
@@ -279,14 +279,17 @@ async function collectGo() {
     const lines = (m.Lines?.Line ?? m.Lines ?? []);
     const routes = (Array.isArray(lines) ? lines : [lines]).map((l) => l?.Code).filter(Boolean);
     const posted = Date.parse(m.PostedDateTime);
-    const key = `${m.SubjectEnglish || ''}|${m.BodyEnglish || ''}`;
+    const level = tier(m);
+    // One notice is posted once per line with line-specific wording; elevator notices stay per station.
+    const day = Number.isFinite(posted) ? new Date(posted).toISOString().slice(0, 10) : '';
+    const key = level === 3 || !m.SubjectEnglish ? `${m.SubjectEnglish || ''}|${m.BodyEnglish || ''}` : `${m.SubjectEnglish.trim().toLowerCase()}|${day}`;
     const seen = merged.get(key);
     if (seen) {
       for (const r of routes) if (!seen.routes.includes(r)) seen.routes.push(r);
-      seen.tier = Math.min(seen.tier, tier(m));
+      seen.tier = Math.max(seen.tier, level);
       continue;
     }
-    merged.set(key, { m, routes, tier: tier(m), posted: Number.isFinite(posted) ? posted : 0 });
+    merged.set(key, { m, routes, tier: level, posted: Number.isFinite(posted) ? posted : 0 });
   }
   return [...merged.values()]
     .sort((x, y) => x.tier - y.tier || y.posted - x.posted)
